@@ -1,32 +1,14 @@
-import { isDevelopment } from "@/hooks/is-development";
-import type { LucideIcon } from "lucide-react";
-import type { IconType } from "react-icons/lib";
+export const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
 
-export const APP_URL = isDevelopment()
-  ? "http://localhost:3000"
-  : process.env.NEXT_PUBLIC_APP_URL;
-
-export const TOKEN_NAME = "token" as const;
-
-interface Website {
-  name: string;
-  url: string;
-  accentColor: string;
-  baseUrl: string;
-  enableLenis?: boolean;
-  socials?: Record<
-    string,
-    {
-      url: string;
-      icon: React.JSX.Element | LucideIcon | IconType;
-    }
-  >;
-}
-
-export const website: Website = {
-  name: "kars",
-  url: APP_URL!,
-  accentColor: "#ff6666",
-  baseUrl: "https://kars.bio",
-  enableLenis: false,
+export const website = {
+  name: 'Kensa',
+  nativeName: '検査',
+  tagline: 'A local review desk for GitLab, GitHub and Azure DevOps.',
+  description:
+    'Kensa is a desktop app for code review. Files that need a human go to the top, noise folds away, and your code goes nowhere but your own hosts.',
+  url: APP_URL,
+  accentColor: '#FF5E69',
+  version: '0.1.0',
+  repoUrl: 'https://github.com/Kars1996/kensa',
+  releasesUrl: 'https://github.com/Kars1996/kensa/releases/latest'
 } as const;
