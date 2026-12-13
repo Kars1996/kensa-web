@@ -1,0 +1,51 @@
+---
+title: Do your first review
+description: A guided walk through connecting a host, opening the inbox, reading a request and submitting one review.
+---
+
+In this tutorial you connect a host, open a request that waits on you, read it, and send one review. It takes about ten minutes. You need a GitLab, GitHub or Azure DevOps account with at least one request that lists you as a reviewer.
+
+## 1. Connect a host
+
+1. Open **Settings**, then **Accounts & hosts**. During first-run setup, use the **Connect a host** step instead.
+2. Choose **Add GitLab instance**, **Add GitHub** or **Add Azure DevOps**.
+3. Paste a personal access token with the scopes in [Connect a host](/docs/connect-a-host).
+4. Choose **Connect**.
+
+Kensa checks the token. The host then shows as **Connected**.
+
+## 2. Open the inbox
+
+1. Choose **Review requests** in the sidebar.
+2. Stay on the **Needs me** tab.
+
+Requests that ask for your review appear under **Needs your review**. Each row names its reason, such as **Asked you to review**. The oldest request is at the top. If the list is empty, wait a minute for the first sync. See [Read the inbox](/docs/inbox).
+
+## 3. Open a request
+
+1. Choose a row. Kensa opens the **Overview**.
+2. Read the description, the pipeline, and any **Flagged for review** section. Each flag names the rule that matched.
+3. Choose **Open changes**, or the **Changes** tab.
+
+## 4. Read the changes
+
+1. Read the first file. Flagged files come first by default.
+2. Press `V` to mark a file as viewed. Press `]` for the next file and `[` for the previous one.
+3. To comment on a line, use the comment button in the line gutter and write the comment. Choose **Add to review** to keep it as a draft, or **Comment now** to send it at once. GitHub and Azure DevOps have no drafts, so only **Comment now** appears there.
+
+The toolbar shows progress as `N of M viewed`. See [Review a request](/docs/reviewing).
+
+## 5. Submit one review
+
+1. Choose **Submit review**.
+2. Write an optional summary.
+3. Pick **Comment**, **Approve** or **Request changes**.
+4. Choose **Submit**.
+
+Kensa sends all your drafts and the summary to the host as one review. See [Submit a review](/docs/submitting-a-review).
+
+## Next steps
+
+- [Re-review a request](/docs/re-reviewing) after the author pushes again.
+- [Set up flags](/docs/flags) so risky files come first.
+- [Learn the shortcuts](/docs/shortcuts).

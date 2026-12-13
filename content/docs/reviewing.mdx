@@ -1,0 +1,121 @@
+---
+title: Review a request
+description: Read a request in Kensa's review view with unified or split diffs, commits, version compare, viewed marks, folded files, media and threads.
+---
+
+This page is the reference for the review view. It covers the screens you read a request in and the controls on each.
+
+## The request page
+
+Open a request from the inbox. Its page has these tabs.
+
+| Tab | Shows |
+| --- | --- |
+| **Overview** | Description, **Flagged for review**, **What changed**, commits, pipeline, reviewers, approvals and the merge box |
+| **Guide** | The commits in the order they were made, as steps to read through |
+| **Changes** | The diff of every file |
+| **Commits** | The commit list |
+| **Pipeline** | Jobs and their logs (GitLab) |
+
+**What changed** splits the line count into **Changes**, **Tests**, **Dependencies**, **Generated** and **Binaries**. Only the lines of real changes count by default. Lockfiles are summarised and generated files are hidden.
+
+## Unified and split diffs
+
+On **Changes**, use the layout switch to pick **Unified** or **Split**. Unified stacks old and new lines. Split puts them side by side.
+
+To set the default, open Settings, **Diff and review**, **Layout**. **Side by side on wide windows** switches to split when the window is at least 1280 px wide. Press `W` to toggle **Ignore whitespace changes**.
+
+Press `Ctrl F` (`⌘F` on macOS) to find text in the diff.
+
+## Read one commit at a time
+
+Above the diff, the scope bar controls what the diff shows.
+
+| Control | Effect |
+| --- | --- |
+| **All changes** | The whole request. This is the default. |
+| **Commits** | Pick one commit. Use **Previous commit** and **Next commit** to step through. |
+| **Since your review** | Only the pushes after your last comment. Appears when you have commented and the request has newer pushes. See [Re-review a request](/docs/re-reviewing). |
+| **Compare versions** | Pick **From** and **To** versions, then **Compare**. Each push to the request is a version. |
+
+If the request has one version, the control reads **This merge request has only one version.**
+
+<Callout type="info">
+Line comments are available on **All changes** only. In other scopes the toolbar reads **Switch to All changes to leave a comment**.
+</Callout>
+
+## The file list
+
+The file panel lists changed files as a **Flat list** or a **Folder tree**. Press `Ctrl B` (`⌘B`) to show or hide it. Press `]` and `[` to move to the next and previous file.
+
+Filter the list with the chips below.
+
+| Chip | Shows |
+| --- | --- |
+| **All** | Every file |
+| **Flagged** | Files that matched a flag rule |
+| **Not viewed** | Files you have not marked |
+| **With threads** | Files that have comment threads |
+| **Tests**, **Dependencies**, **Generated**, **Binaries** | Files in that category |
+
+Flagged files are listed first unless you turn off **Flagged files first** in Settings.
+
+## Viewed marks
+
+Mark a file as viewed to track progress. The toolbar shows `N of M viewed`.
+
+- Press `V` to toggle the mark on the current file.
+- Right-click a file and choose **Mark as viewed**.
+- Turn on **Mark files as viewed when I scroll past** in Settings, **Diff and review**, to mark files as they leave the screen. Jumping with the file list marks nothing.
+
+A mark follows the file. By default it resets when that file's own changes change. See [Re-review a request](/docs/re-reviewing).
+
+## Folded and hidden files
+
+Kensa groups files into categories and treats each one differently.
+
+| Category | Default behaviour |
+| --- | --- |
+| Tests | **Show as normal** |
+| Dependencies (lockfiles) | **Start folded** |
+| Generated | **Hide until asked** |
+| Binaries | **Show as normal** |
+
+A banner reads, for example, `3 hidden by your category rules`. Choose **Show** to reveal them. Files with more changed lines than the **Fold long files** limit start folded. The default limit is 400 lines. Open a folded file with a click.
+
+To hide a single file for this review, choose **Hide from this review**. Change the category defaults in Settings, **File categories**.
+
+## Pictures and video
+
+Image and SVG changes open in a comparison viewer with these modes.
+
+| Mode | Shows |
+| --- | --- |
+| **Swipe** | A slider you drag between before and after |
+| **Side by side** | Both pictures next to each other |
+| **Fade** | A fade between before and after |
+| **Before**, **After** | One picture |
+
+You can zoom, fit to view and download either side. Press `?` over the viewer for its keys. Video changes open in a built-in player. If a file is too large to preview, Kensa offers **Download**.
+
+## Threads and comments
+
+- Comment on a line with the button in the line gutter.
+- Press `M` to comment on a whole file.
+- Reply in a thread. Choose **Resolve** to close it and **Reopen thread** to open it again.
+- React to a comment. GitLab offers any emoji, GitHub offers eight, and Azure DevOps offers a like.
+- On GitLab and GitHub, a comment can hold a suggestion. The author applies it with **Apply suggestion**. Azure DevOps has no suggestions.
+
+You can edit and delete your own comments from the comment menu. Deleting removes the comment for everyone, and cannot be undone.
+
+Settings, **Diff and review** controls the order of comments and replies, whether resolved threads **Collapse**, and whether system events show.
+
+## Drafts
+
+On GitLab, **Add to review** keeps a comment as a draft. Drafts show as **Pending** and nobody sees them until you [submit the review](/docs/submitting-a-review). GitHub and Azure DevOps have no drafts. There, a comment is sent as soon as you post it.
+
+## Next steps
+
+- [Re-review a request](/docs/re-reviewing)
+- [Submit a review](/docs/submitting-a-review)
+- [Learn the shortcuts](/docs/shortcuts)

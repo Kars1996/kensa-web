@@ -1,0 +1,126 @@
+---
+title: Privacy and security
+description: What leaves your computer, where Kensa stores tokens and data, how the cache and TLS work, how updates are signed, and what privacy mode covers.
+---
+
+Kensa runs on your computer. There is no Kensa server, no Kensa account and no telemetry. The only network traffic is between the app and the services you set up.
+
+## What leaves your computer
+
+| Destination | When | What is sent |
+| --- | --- | --- |
+| Your GitLab instance | You connect GitLab | API requests with your token. |
+| `github.com` and the GitHub API | You connect GitHub | API requests with your token. |
+| `dev.azure.com` and its sign-in services | You connect Azure DevOps | API requests with your token. |
+| Your git remotes | You fetch, pull or push | What git sends, with your own git and credentials. |
+| GitHub Releases for the Kensa project | Update checks are on | A request for the update file `latest.json`. |
+| Your AI service | You turn on AI and use a feature | The text listed under [AI features](#ai-features). |
+| Your upload bucket | You turn on Uploads and paste a file | The file. |
+| Your repository on GitHub | You allow uploads to the repository | The file, as a commit. |
+
+Kensa sends nothing else. It sends no usage data, crash reports or analytics.
+
+Kensa shows pictures and avatars from your hosts, so the window loads them from those hosts.
+
+## Tokens and keychain
+
+Kensa signs in with a personal access token. It stores each token in the operating system keychain:
+
+- Windows: Windows Credential Manager.
+- macOS: Keychain.
+
+A token never goes into the Kensa database, a log or the web view. Kensa keeps these secrets in the keychain:
+
+- Each host token.
+- The secret access key of your upload bucket.
+- The API key of your AI service.
+
+To remove a token, click **Remove** on a host in Settings › Accounts & hosts. Kensa deletes the token and the data it cached for that host. **Sign out of every host** in Settings › Profile removes all tokens and keeps your repositories and settings.
+
+Grant each token the least access it needs. See [Connect a host](/docs/connect-a-host) for the scopes.
+
+## Where data lives
+
+Kensa keeps settings, the local repository list, your notes and todos, the inbox and cached diffs in one SQLite database named `kensa.db`. It sits in the app data folder:
+
+- Windows: `%APPDATA%\com.kensa.app`
+- macOS: `~/Library/Application Support/com.kensa.app`
+
+Open the folder from Settings › Profile › **Open data folder**.
+
+**Export settings** in Settings › General writes a JSON file of your settings. The file holds no accounts, tokens or caches.
+
+## The cache
+
+Kensa caches diffs and file versions by commit, because a commit never changes. This makes repeat visits instant.
+
+- The cache keeps at most 512 MB. When it grows past that, Kensa deletes the oldest entries first.
+- Kensa does not cache a picture or video larger than 8 MB.
+- Click **Clear cache** in Settings › General to empty it.
+
+## Telemetry
+
+Kensa has none. No account is needed. The app does not phone home.
+
+## Certificates and TLS
+
+Kensa checks certificates and never turns that off. There is no switch for it.
+
+For a GitLab instance that uses an internal certificate authority, give Kensa the CA file when you add the instance. In **CA bundle (optional)**, enter the path to a PEM file that your company CA signed. Kensa adds it to its trust for that instance.
+
+## Updates
+
+Kensa updates itself from GitHub Releases.
+
+- Kensa looks shortly after it starts and every six hours. Turn this off with **Check for updates automatically** in Settings › General.
+- Kensa never installs an update without asking. The prompt offers **Install and restart**, **Later** and **Skip this version**.
+- Every update is signed. Kensa holds the public key and checks the signature before it installs anything. An update with a bad signature fails.
+
+The signature protects the update. It does not sign the installer. See [Opening unsigned builds](/docs/unsigned-builds).
+
+## Writes need a click
+
+Kensa reads from your hosts. It only writes, such as a comment, an approval or a push, when you click. The AI features never post for you.
+
+## AI features
+
+AI is off by default. When you turn it on, Kensa asks a model only when you press a button for it, unless you turn on an option that runs it automatically, such as **Draft guides automatically**.
+
+A model receives only what the feature needs:
+
+- The merge request title, description, commit messages and diff, cut to a size limit.
+- For a failed job, hook or push, the end of the log with a few lines of code around each error. Kensa trims paths and secrets first.
+- For a conflict, that one conflict with a few lines around it.
+
+Kensa never sends your host tokens. Everything the model writes is a draft or a note on screen, and it carries a spark and the model name.
+
+Where the text goes depends on your choice in Settings › AI:
+
+- **Anthropic API** or **OpenAI-compatible API**: to that service, or to the endpoint you set. A local model stays on your computer.
+- **Claude Code** or **Codex**: to an agent already on your computer. It runs read-only in an empty folder. The agent then talks to its own service.
+
+Flags never use AI. See [How flags work](/docs/flags).
+
+## Privacy mode
+
+Privacy mode hides details on screen while you share your screen or work in public. It does not change what Kensa stores or sends.
+
+- Press `Ctrl Shift P` on Windows or `⌘⇧P` on macOS to turn it on and off. The shortcut turns on Blur.
+- **Blur** shows a detail again when you point at it. **Hide** removes it until you turn privacy mode off.
+- **What to cover** picks the kinds of detail: names and usernames, avatars, email addresses, hosts and paths, titles, descriptions and comments, branch names and commit messages, and tokens in the dev toolbar.
+- **Cover the window when it loses focus** blurs everything while another window is in front.
+- A "Privacy on" mark shows while it is on. Click it to turn privacy mode off.
+- System notifications stay generic. They say "Something needs your attention".
+
+## Other safeguards
+
+- Git is your own `git`, so your config, credentials, hooks and signing apply.
+- Kensa asks before a discard or a delete. Turn this off with **Ask before destructive actions** in Settings › General.
+- The dev toolbar, with its network log, exists in debug builds only.
+- Language servers run on your computer. **Install** in Settings › Language servers runs the install command that the page shows.
+
+## Next steps
+
+- [Settings](/docs/settings#privacy): configure privacy mode.
+- [Connect a host](/docs/connect-a-host): create tokens with the least access.
+- [Opening unsigned builds](/docs/unsigned-builds): install Kensa on Windows and macOS.

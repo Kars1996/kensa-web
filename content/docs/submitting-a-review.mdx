@@ -1,0 +1,65 @@
+---
+title: Submit a review
+description: Send your drafts and a decision as Comment, Approve or Request changes, and learn exactly what each host receives.
+---
+
+A review is your decision plus a summary and any pending comments. After this page you can submit one and know what reaches the host.
+
+Kensa sends nothing to a host until you click. Drafts stay on the host as pending, and only you see them.
+
+## Prerequisites
+
+- A connected host. See [Connect a host](/docs/connect-a-host).
+- A token with write access, for example `api` on GitLab. A read-only token cannot comment.
+
+## Submit a review
+
+1. Open the request and choose **Submit review**. A badge such as `3 pending` counts your drafts.
+2. Write an optional summary for the author. Press `Ctrl+Enter` to send.
+3. Review the list of pending comments. Choose **Discard all** to remove them, or use the link beside a comment to **Show it in the diff**.
+4. Pick a decision.
+5. Choose **Submit**.
+
+Above **Submit**, the popover previews what goes out, for example `Sent to GitLab as one review: 3 draft notes and a summary`. After you submit, the popover closes.
+
+If you have no drafts, no summary and the decision is **Comment**, there is nothing to send and **Submit** stays unavailable.
+
+## Decisions
+
+| Decision | GitLab | GitHub | Azure DevOps |
+| --- | --- | --- | --- |
+| **Comment** | Publishes your drafts and summary. Your reviewer state does not change. | Sends a review with the event `COMMENT` | Posts the summary as a comment. No vote. |
+| **Approve** | Publishes drafts, then approves. Counts towards the approvals needed. | `APPROVE` | Votes **Approved** |
+| **Request changes** | Publishes drafts and sets your reviewer state to changes requested. Takes back an earlier approval. Needs a GitLab version that supports it. | `REQUEST_CHANGES` | Shown as **Wait for author**. Votes waiting for the author. |
+| **Approve with suggestions** | Not offered | Not offered | Votes **Approved with suggestions** |
+| **Reject** | Not offered | Not offered | Votes **Rejected**. Stays until you change or reset your vote. |
+
+**Approve** appears only when you may approve. If you cannot, Kensa shows **You cannot approve this one. It may be yours, or you lack the role for it.**
+
+## What actually gets sent
+
+- **GitLab.** Kensa turns your summary into one more draft note. For **Request changes** it adds the line `/submit_review requested_changes` to that note. It then publishes all drafts in one call. Then it approves or removes your approval if the decision asks for it.
+- **GitHub.** There are no drafts. Line comments you wrote went out when you posted them. **Submit** sends one review with your summary and the decision.
+- **Azure DevOps.** There are no drafts or pending reviews. Comments went out when you posted them. **Submit** posts the summary as a comment, then records your vote.
+
+## Approve without a full review
+
+Next to **Submit review** sits an **Approve** button. Choose it, or press `Shift+A`, to approve at once. The button then reads **Approved**. Point at it to see **Take back your approval**, and click it to remove your approval. The button is disabled when you cannot approve.
+
+On GitLab you can also turn on **Auto-merge** next to **Submit review**. It merges once the pipeline succeeds and the rules pass. The switch is available while a pipeline is still running.
+
+## Comment now or add to review
+
+When you write a comment on GitLab you have two buttons.
+
+| Button | Effect |
+| --- | --- |
+| **Add to review** | Keeps the comment as a draft until you submit |
+| **Comment now** | Posts it at once |
+
+On GitHub and Azure DevOps only **Comment now** exists.
+
+## Next steps
+
+- [Re-review a request](/docs/re-reviewing) after the author responds.
+- [Read the shortcut list](/docs/shortcuts).

@@ -1,0 +1,61 @@
+---
+title: Starter rules
+description: The five flag rules that ship with Kensa, with their patterns and severities, and how to turn each one on or off.
+---
+
+Kensa ships with five flag rules. All five are on the first time you run Kensa. You can turn each one off, edit it, or delete it.
+
+## The built-in rules
+
+| Name | Kind | Severity | Patterns or limit |
+| --- | --- | --- | --- |
+| Auth and sessions | File paths | Review closely | `**/auth/**`, `**/session*` |
+| Database migrations | File paths | Review closely | `**/migrations/**`, `**/migrate/**` |
+| CI pipeline | File paths | Review closely | `.gitlab-ci.yml`, `.github/workflows/**` |
+| Dependency added or removed | File paths | Heads-up | `package.json`, `Cargo.toml`, `go.mod`, `pyproject.toml`, `Gemfile` |
+| Large change | Large change | Heads-up | More than 400 changed lines |
+
+The Dependency rule matches manifest files, not lockfiles. A lockfile alone does not trigger it. The rule flags a file when the manifest is part of the change, not only when a dependency is added or removed.
+
+The Large change rule skips tests, dependency lockfiles and generated files when it counts lines. See [File categories](#file-categories-used-by-the-large-change-rule).
+
+## Turn a rule on or off
+
+1. Open Settings › Flag rules.
+2. Find the rule in the list.
+3. Click the switch at the left of the rule.
+
+The rule stops or starts matching at once. A rule that is off stays in the list.
+
+You also see the rules once during first-run setup, on the last step, "Choose what gets flagged". Turn off any that do not matter to you.
+
+## Change a starter rule
+
+1. Open Settings › Flag rules.
+2. Click the pencil icon on the rule.
+3. Change the name, the kind, the severity, the patterns or the line limit.
+4. Click **Save rule**.
+
+To add your own rule, click **New rule**. To remove one, open it and click **Delete rule**.
+
+<Callout>
+The Flag rules page has no button that restores only the starter rules. If you delete one, add it again with **New rule**, or import a file that holds it. **Reset all settings** under Settings › General restores the starter rules, but it also resets every other setting. [.kensa.yml reference](/docs/kensa-yml-reference) shows the file format.
+</Callout>
+
+## File categories used by the Large change rule
+
+The Large change rule does not count lines in files that fall into these categories. Kensa picks the first category whose patterns match a file, in this order.
+
+| Category | Default patterns | Counted by Large change |
+| --- | --- | --- |
+| Tests | `**/*.test.*`, `**/*.spec.*`, `tests/**`, `**/__tests__/**` | No |
+| Dependencies | `pnpm-lock.yaml`, `package-lock.json`, `yarn.lock`, `go.sum`, `Cargo.lock`, `poetry.lock`, `Gemfile.lock` | No |
+| Generated | `*.generated.*`, `*.pb.go`, `*.min.js`, `*.gen.ts` | No |
+| Binaries | `*.png`, `*.jpg`, `*.gif`, `*.pdf`, `*.woff2` | Yes, by size only |
+
+Change these patterns, and choose whether each category shows, starts folded or hides, in Settings › File categories. See [Settings](/docs/settings#file-categories).
+
+## Next steps
+
+- [How flags work](/docs/flags): learn how matching and severity work.
+- [.kensa.yml reference](/docs/kensa-yml-reference): export these rules to a file and share them.

@@ -1,0 +1,78 @@
+---
+title: Open files in your editor
+description: Which editors Kensa supports, how it finds them, how to set a custom command, and notes for Windows and macOS.
+---
+
+Kensa can open a repository, or a single file at a line, in your editor. Kensa starts the editor from the command line, so the editor command must be on your PATH.
+
+## Supported editors
+
+| Editor | Command Kensa runs | How a line is passed |
+| --- | --- | --- |
+| VS Code | `code` | `code -g path:line` |
+| Cursor | `cursor` | `cursor -g path:line` |
+| Zed | `zed` | `zed path:line` |
+| Custom | Your command | Through `{line}` in your command |
+
+Without a line, Kensa passes only the path.
+
+## Choose an editor
+
+1. Open Settings › Editor and local repos.
+2. Under **Open files in**, pick VS Code, Cursor, Zed or Custom command.
+
+The default is VS Code. The page marks each editor as "Detected" with its version, or "Not installed".
+
+Kensa finds an editor by running its command with `--version`. If the command prints a version within four seconds, Kensa marks the editor as detected. If your editor is installed but not detected, its command is not on your PATH.
+
+## Where the editor opens
+
+You can open an editor from these places:
+
+- A local repository: **Open in** the editor you chose, or **Open folder**.
+- A file in a diff or a comment: **Open file in** the editor you chose.
+- The command menu: **Open in**.
+
+Turn on **Open at the line** to jump to the line of a comment or a diff when you open a file. It is on by default. With it off, the file opens without a line.
+
+Kensa also uses your editor after **Work on this**, if you turn on **Open the editor afterwards**.
+
+## Use a custom editor
+
+1. Open Settings › Editor and local repos.
+2. Under **Open files in**, pick **Custom command**.
+3. In **Command**, enter a command line.
+
+Use `{path}` where the file or folder goes and `{line}` where the line number goes. For example:
+
+```text
+subl {path}:{line}
+```
+
+Rules for the command:
+
+- Without `{path}`, Kensa adds the path at the end.
+- Without a line, `{line}` becomes `1`.
+- Kensa splits the command on spaces. It does not read quotes, so an argument cannot contain a space.
+- With an empty command, Kensa shows "Enter the command for your editor in Settings."
+
+## Notes for Windows
+
+- Kensa starts the editor through `cmd.exe`, because editors usually install as `.cmd` scripts.
+- Kensa refuses a path that contains `&`, `|`, `<`, `>`, `^`, `%` or `"`. It shows "That path has a character the editor launcher cannot pass safely." Rename the folder or open it yourself.
+- Editors you install with their Windows installer normally add themselves to PATH. Restart Kensa after you change PATH.
+
+## Notes for macOS
+
+- Kensa uses the PATH that it starts with. An app launched from the Dock may not see a PATH that you set only in a terminal profile.
+- Install the shell command from the editor. In VS Code, run **Shell Command: Install 'code' command in PATH** from its command palette. Cursor has a similar command.
+- Restart Kensa after you install the command.
+
+## If the editor does not open
+
+Kensa shows "Could not open the editor" with the reason. If the message says the editor is not installed or not on your PATH, check that you can run the command in a terminal. See [Troubleshooting](/docs/troubleshooting).
+
+## Next steps
+
+- [Settings](/docs/settings#editor-and-local-repos): see every option on this page.
+- [Local repositories](/docs/local-repositories): work with your clones.

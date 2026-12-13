@@ -1,0 +1,90 @@
+---
+title: Read the inbox
+description: What each inbox tab, reason and filter means, how Kensa decides where a request goes, and how snoozing works.
+---
+
+The inbox lists every open request that involves you, across all connected hosts. This page explains where each request appears and why. It is a reference for the **Review requests** page and its sibling pages.
+
+## Pages in the sidebar
+
+| Page | Lists |
+| --- | --- |
+| **Review requests** | Everything below, in three tabs |
+| **Reviewing** | Requests you have started reviewing |
+| **My merge requests** | Requests you wrote |
+| **Mentions** | Requests where someone mentioned or addressed you |
+| **Flagged for me** | Requests where a [flag rule](/docs/flags) matched |
+
+You can hide, reorder and re-badge sidebar pages with **Customize sidebar…** (right-click a page).
+
+## Tabs on Review requests
+
+| Tab | Contains |
+| --- | --- |
+| **Needs me** | Requests that ask for your review, and requests assigned to you |
+| **Waiting on others** | Requests you wrote, and requests you have already started reviewing |
+| **Snoozed** | Requests you snoozed until morning |
+
+The **Needs me** tab has two groups: **Needs your review** and **Assigned to you**. The oldest request is first, because it has waited longest.
+
+## Reasons
+
+Each row names why it is listed.
+
+| Reason | Meaning |
+| --- | --- |
+| **Asked you to review** | You are a reviewer on the request |
+| **Assigned to you** | You are an assignee |
+| **Your merge request** | You are the author |
+
+If a request matches several reasons, Kensa keeps the strongest: review, then assigned, then yours.
+
+<Callout type="info">
+**Reviewing** and **Mentions** depend on the host. On GitLab, a request counts as reviewing when your reviewer state is anything other than unreviewed. Mentions come from your GitLab to-do list, for "mentioned" and "directly addressed". On Azure DevOps, a request counts as reviewing once you have voted. GitHub requests do not get either marker.
+</Callout>
+
+## Row details
+
+| Column | Meaning |
+| --- | --- |
+| **Repository** | The project the request belongs to |
+| **CI** | Pipeline status |
+| **Flags** | Flag rules that matched, or **None** |
+| **Size** | Files and changed lines |
+| **Appr.** | Approvals so far |
+| **Waiting** | How long the request has waited |
+
+A **Draft** tag marks a draft. **Has conflicts with its target branch** appears when the host reports conflicts. Right-click a row for **Open**, **Open on the web**, **Copy link** and **Copy title**.
+
+## Views and filters
+
+The **Open**, **Merged** and **Closed** views choose which states appear. Merged and closed requests appear below the open ones, newest first.
+
+Use **Filter by** to narrow the list.
+
+| Filter | Effect |
+| --- | --- |
+| **Status** | Open, Merged or Closed |
+| **Repository** | Only the chosen projects |
+| **Author** | Only the chosen authors |
+| **Conflicts only** | Only requests with conflicts |
+
+## Snooze
+
+Snoozing hides a request until a set hour. It leaves the **Needs me** and **Waiting on others** tabs and shows under **Snoozed**.
+
+1. Select a request, or several.
+2. Choose **Snooze**. The row reads **Snooze until morning**.
+3. To undo, open **Snoozed** and choose **Bring back**.
+
+The request returns by itself at the hour set under Settings, Notifications, **Snooze until**. The default is 09:00, today or tomorrow, whichever is next. A snooze that has ended is dropped automatically. The tray menu also offers **Snooze all until morning**.
+
+## Sync
+
+Kensa refreshes the list in the background. The status reads **Synced just now** or **Synced** with the age of the last sync. Choose **Refresh** to sync now. Without a connection it reads **Offline** and shows the last saved list.
+
+## Next steps
+
+- [Review a request](/docs/reviewing)
+- [Set up flags](/docs/flags)
+- [Set notifications](/docs/notifications)

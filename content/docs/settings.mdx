@@ -1,0 +1,321 @@
+---
+title: Settings reference
+description: Every page of Kensa settings with each option, what it does and its default value.
+---
+
+Open settings with the Settings entry in the sidebar, or press `Ctrl ,` on Windows or `⌘,` on macOS to search them. You can also search from the command menu: type `/` to search settings only.
+
+Kensa saves each setting on your computer as soon as you change it. This page lists every settings page in the order of the settings sidebar.
+
+| Sidebar group | Pages |
+| --- | --- |
+| Account | Profile, Notifications, Keyboard |
+| Review | Diff and review, Flag rules, File categories, AI, Pull requests, Issues, Language servers |
+| Desktop | Editor and local repos, Notes and todos |
+| Providers | Accounts & hosts |
+| General | Appearance, General, Privacy, Uploads |
+
+## Profile
+
+Shows who Kensa acts as on each connected host.
+
+| Option | Default | Description |
+| --- | --- | --- |
+| Display name | Empty | The name Kensa shows for you. Empty uses your host account name. |
+| Picture | Your host picture | A picture that stays on this computer. Kensa crops it to a square and shrinks it. Use a PNG or JPEG file. |
+| Open data folder | None | Opens the folder that holds settings, the local repository list and cached diffs. |
+| Sign out of every host | None | Removes your tokens from this computer. Your local repositories and settings stay. Click twice to confirm. |
+
+## Notifications
+
+See [Notifications](/docs/notifications) for how events work.
+
+| Option | Default | Description |
+| --- | --- | --- |
+| Review requests: Pop-up, Red dot, Sound | Pop-up on, red dot on, sound off | Someone asks you to review a merge request. |
+| Re-reviews: Pop-up, Red dot, Sound | Pop-up on, red dot on, sound off | New commits land on a merge request you are reviewing. |
+| Mentions and replies: Pop-up, Red dot, Sound | Pop-up on, red dot on, sound off | Someone mentions you. |
+| New comments: Pop-up, Red dot, Sound | Pop-up on, red dot on, sound off | Someone comments on a request you wrote or are reviewing. |
+| Quiet hours | Off | No pop-ups or sounds at these times. The red dots still show. |
+| Quiet between | 22:00 and 08:00 | The end can be earlier than the start, so the range can run overnight. |
+| Snooze until | 9 | The hour at which a snoozed request comes back. |
+| Volume | 70 | How loud every sound plays. |
+| Mute while Kensa is focused | Off | Stay silent when the window is in front. |
+| Sound for each event | Per event | Pick one of 12 voices for each event. |
+
+## Keyboard
+
+See [Keyboard shortcuts](/docs/shortcuts) for every default key.
+
+| Option | Default | Description |
+| --- | --- | --- |
+| Key set | Kensa | Choose Kensa, Vim-like or GitLab. Your own choices win over the set. |
+| Find a shortcut | None | Filters the list. |
+| Click a shortcut | None | Click, then press the new keys. Escape cancels. Kensa warns when the keys are already used. |
+| Reset, Reset all | None | Restore one shortcut, or every shortcut, to the chosen set. |
+
+## Diff and review
+
+| Option | Default | Description |
+| --- | --- | --- |
+| Layout | Unified | Unified stacks old and new lines. Split puts them side by side. |
+| Theme | System | System, Dark or Light. |
+| Side by side on wide windows | Off | Uses the split layout when the window is at least 1280 px wide. |
+| Flagged files first | On | Lists files that tripped a flag rule above the rest. |
+| Fold long files | Over 400 lines | Files with more changed lines than this start folded. Choose Never to turn it off. |
+| Ignore whitespace changes | Off | Lines that differ only in spaces or indentation show as unchanged. Press `W` in a review to switch. |
+| Mark files as viewed when I scroll past | Off | Kensa marks a file once it scrolls out of view. Jumping with the file list marks nothing. |
+| When a viewed file changes | Unmark it | A push that touches a viewed file can unmark it (Unmark it) or leave the mark (Keep the mark). |
+| Open re-reviews on what changed | Off | When you reviewed a request before, start on the pushes since your last comment. |
+| Order of comments | Oldest first | How the activity of a request is listed on the overview. |
+| Order of replies in a thread | Oldest first | The first comment of a thread always stays on top. |
+| Collapse resolved threads | Off | A resolved thread shows as one line. |
+| Show system events | On | Pushes, label changes and other lines the host writes by itself. |
+| Comment times | Relative | Relative, such as 2 h ago, or exact date and time. |
+| Line numbers | On | Shows the old and new line number beside each line. |
+| Change markers | Coloured bars | Coloured bars, Plus and minus, or None. |
+| Highlight inside a line | Words | Words, Words and spaces, Characters, or Off. |
+| Wrap long lines | Off | Long lines break onto the next row. |
+| Code size | 12.5 | In pixels. |
+| Tab width | 4 | Spaces a tab takes in the diff. |
+| Code colours in dark mode | pierre-dark | The colours used for code in diffs. |
+| Code colours in light mode | pierre-light | The colours used for code in diffs. |
+| Diff background | Match the app | Match the app, or use the background of the code theme. |
+
+## Flag rules
+
+Lists your flag rules with a switch, a severity and the number of review requests each matched in the last 30 days. Use **New rule**, **Import .kensa.yml** and **Export** here. See [How flags work](/docs/flags), [Starter rules](/docs/starter-rules) and [.kensa.yml reference](/docs/kensa-yml-reference).
+
+Each rule has these fields.
+
+| Field | Description |
+| --- | --- |
+| Name | What the rule protects. |
+| Matches | File paths or Large change. |
+| Severity | Review closely, Blocks merge or Heads-up. |
+| Patterns, one per line | Globs for a File paths rule. |
+| Changed lines | The limit for a Large change rule. Tests, dependencies and generated files do not count. |
+
+## File categories
+
+Groups files so Large change rules can skip tests, lockfiles and generated code. The changes list labels these files. For each category you can edit the patterns and choose what the review does with the files.
+
+| Category | Default behaviour | Note |
+| --- | --- | --- |
+| Tests | Show as normal | Not counted as a large change. |
+| Dependencies | Start folded | Lockfiles, not counted. |
+| Generated | Hide until asked | Not counted. |
+| Binaries | Show as normal | Counted by size only. |
+
+The three behaviours are **Show as normal**, **Start folded** and **Hide until asked**.
+
+## AI
+
+AI is off until you turn it on. Kensa asks the model only when you press a button for it. See [Privacy and security](/docs/privacy-and-security#ai-features) for what is sent.
+
+| Option | Default | Description |
+| --- | --- | --- |
+| Use AI in reviews | Off | The master switch. Each feature has its own switch. |
+| Where the model runs | Anthropic API | Anthropic API, OpenAI-compatible API, Claude Code or Codex. |
+| API key | None | Saved in your system keychain. Optional for a local model. |
+| Endpoint | Empty | For an OpenAI-compatible API: OpenAI, OpenRouter, a local Ollama or your own gateway. |
+| Model | claude-sonnet-5-5 | The name your service gives the model. |
+| Structured output | Automatic | Automatic uses what your provider enforces. Prompt only asks in words. |
+| Test it | None | Sends one short question and shows the answer. |
+| Draft guides automatically | Off | Off, When I open a request, Requests I review, or Every open request. This uses tokens. |
+| Guided review | On | Drafts review steps from the commits and the diff. |
+| Merge request summary | On | Two sentences on the overview. |
+| Code review | On | Reads the diff and lists what looks wrong. Nothing is posted unless you choose. |
+| Explain a failed job | On | Reads the end of a failed job log. |
+| Pull request description | On | Writes the title and description of a new pull request. |
+| Suggest a conflict resolution | On | Suggests how to merge one conflict. |
+| Judge review comments | On | Says if a comment looks valid, fixed or a nit. |
+| Explain a failed hook or push | On | Reads the end of a failed commit or push. |
+| Judge new comments when I open a request | Off | Runs the comment judge automatically. This uses tokens. |
+| Most threads to judge at once | 12 | The batch and the automatic run stop at this many threads. |
+
+The Claude Code and Codex options run an agent that is already on your computer. The agent runs read-only in an empty folder.
+
+## Pull requests
+
+What the create dialog fills in. Nothing is sent until you press Create.
+
+| Option | Default | Description |
+| --- | --- | --- |
+| Target branch | The repository default | Or The one I used last. |
+| Create as draft | Off | New requests start as drafts. |
+| Fill the title from | The first commit | The first commit, The branch name or The work item. |
+| Use the repository template | On | Starts the description from the repository template. |
+| Delete the source branch when merged | Off | GitLab and Azure DevOps. GitHub asks when you merge. |
+| Squash commits when merged | Off | GitLab and Azure DevOps. GitHub asks when you merge. |
+| Squash message body | The description | The description, The commit list or Nothing. |
+| Default reviewers | None | Added to every new request on a host, or on one project. |
+| Assign myself | Off | GitLab and GitHub. Azure DevOps has no assignee. |
+| Link work items from the branch name | On | A branch such as `feat/1242-rate-limit` links work item 1242. Azure DevOps. |
+| After creating, open it in | Kensa | Kensa or The browser. |
+| Name uploaded files | Random for generic names | Keep the file name, Random for generic names or Random for every file. |
+| Write descriptions with AI | Off | Adds **Write with AI** to the dialog. |
+| Draft when the dialog opens | Off | Starts a draft when the title and description are empty. |
+| Style | Detailed | Concise, Detailed or Template only. |
+| Language | English | The language of the title and description. |
+| Include a test plan section | Off | Lists only tests that the commits or the diff show. |
+| Never list files | On | The description does not name the files. |
+| Bring the target in by | Merging | Merging or Rebasing. A rebase rewrites the branch, so the push uses a lease. |
+| Push after committing | On | Makes Commit and push the main button. |
+| Show the common ancestor | On | Adds the diff3 style to a conflict. |
+| Open the Conflicts tab for requests with conflicts | Off | Opens the tab when you open a request that cannot be merged. |
+
+## Issues
+
+| Option | Default | Description |
+| --- | --- | --- |
+| Ask before deleting an issue | On | Deleting moves an issue to the recycle bin. |
+| Open Issues as | Last used | Last used, List, Board or Parent tree. |
+| Start with | Last used | Last used, Assigned to me, Current sprint, Recently changed, Created by me or All issues. |
+| Finished issues | Last used | Last used, Show or Hide. |
+| Pull request chip | On | Shows linked pull requests on rows and cards. |
+
+See [Work items](/docs/work-items).
+
+## Language servers
+
+Hover a name in a diff to see its type. Click it with `Ctrl` or `⌘` to go to its definition. This needs a local clone and a language server. Kensa looks for servers on your PATH, in the usual tool folders and in VS Code.
+
+| Option | Default | Description |
+| --- | --- | --- |
+| Hover and go to definition | On | The master switch. |
+| Servers | Detected | Turn each server on or off. **Detect again** looks again. **Install** installs common servers. **Stop running servers** stops them. |
+| Your own servers | None | Add any server that speaks the Language Server Protocol over standard input and output. Give a name, command, arguments, file types and language id. |
+
+The first installed server for a kind of file answers. Servers you add come first.
+
+## Editor and local repos
+
+See [Editors](/docs/editors) and [Local repositories](/docs/local-repositories).
+
+| Option | Default | Description |
+| --- | --- | --- |
+| Open files in | VS Code | VS Code, Cursor, Zed or a custom command. |
+| Command | Empty | For a custom editor. Use `{path}` and `{line}`. |
+| Open at the line | On | Jumps to the line when you open a file from a comment or a diff. |
+| Checking out | Switch branch | Switch branch or New worktree. |
+| Worktree folder | Empty | Each branch gets its own folder inside this one. |
+| Clone into | Empty | New clones go in a folder named after the project, inside this one. |
+| Repositories on this computer | None | The list of local repositories. Use **Locate…**, **Fix remote**, **Unlink**, **Clone** and **Remove**. |
+| Stop a hook that prints nothing for | 10 min | A hook that keeps printing is never stopped. 0 means never. |
+| Skip hooks by default | Off | Runs every commit and push with `--no-verify`. |
+| Show the checks panel | Always | Always, or Only on failure. A failure always shows it. |
+| Play a sound when a push succeeds | When checks ran | Off, When checks ran or Every push. |
+| Branch name for an issue | `{type}/{id}-{slug}` | Uses `{type}`, `{id}` and `{slug}`. |
+| When I have uncommitted changes | Ask me | Ask me, Stash them or Use a worktree. |
+| Open the editor afterwards | Off | Opens the clone in your editor when the branch is ready. |
+| Start the work item | Ask each time | Never, Ask each time or Always. |
+| Handover note sections | All on | Goal, Current state, What is left, How to run and test it, Risks and gotchas, Links. |
+
+The Editor page also shows whether Git was found on your PATH.
+
+## Notes and todos
+
+Your own notes and todos on requests, issues and branches. They stay on this computer.
+
+| Option | Default | Description |
+| --- | --- | --- |
+| On requests | On | The notes card on a request page. |
+| On issues | On | The notes card in the sidebar of an issue. |
+| On local branches | On | The todo strip beside the commit box. |
+| Count of open todos | On | A number beside Your todos in the sidebar. |
+| Place on a request | Right column | Right column or Below the description. |
+| Where a new item goes | The place I am on | The place I am on or General. |
+| Order | My own order | My own order, Newest first or Oldest first. Pinned items come first. |
+| Done todos | Always show | Always show, Always hide or Hide after some days. |
+| Hide after | 7 days | 1, 3, 7, 14 or 30 days. |
+| Notes are written in | Markdown | Markdown or Plain text. |
+| Ask before deleting | On | Notes and todos are deleted for good. |
+| Remind me when a todo is due | Off | A desktop notification at the due time. Quiet hours and pause apply. |
+| Copy everything as Markdown | None | Copies all notes and todos, grouped by place. |
+
+## Accounts & hosts
+
+See [Connect a host](/docs/connect-a-host).
+
+| Option | Default | Description |
+| --- | --- | --- |
+| Add GitLab instance | None | Instance URL, personal access token, and an optional CA bundle. |
+| Add GitHub | None | A personal access token. Kensa talks to github.com only. |
+| Add Azure DevOps | None | The organisation name or address, and a personal access token. |
+| Check for changes: Window open (seconds) | 60 | How often Kensa checks a host while the window is open. |
+| Check for changes: In the background (seconds) | 300 | How often Kensa checks while the window is in the background. |
+| Check again | None | Tests the connection. |
+| Replace token | None | Kensa checks a new token before it replaces the old one. |
+| Remove | None | Deletes the token from the keychain and the data cached for that host. |
+
+## Appearance
+
+| Option | Default | Description |
+| --- | --- | --- |
+| Interface size | 100% | Zoom the whole app from 90% to 125%. `Ctrl` or `⌘` with `=` and `-` change it, with `0` to reset. |
+| Density | Comfortable | Compact makes rows in lists and tables shorter. |
+| Reduce motion | Follow system | Follow system, On or Off. |
+| Interface font | Geist | Geist, or the system font. |
+| Code font | Empty | A font family for code, such as "JetBrains Mono". Empty uses Geist Mono. |
+| Show dates as | Relative (2 d) | Relative, Date and time, or Both. |
+| Clock | Automatic | Automatic, 12-hour or 24-hour. |
+| Check spelling | On | Underlines misspelt words in text fields and comment boxes. |
+
+## General
+
+| Option | Default | Description |
+| --- | --- | --- |
+| Start page | Review requests | Review requests, Issues or Where I left off. |
+| Learn from what I pick in the command menu | On | Kensa remembers which commands you use, on this computer only. |
+| Reset learned ranking | None | Forget what the command menu learned. |
+| Command menu groups and pinned items | None | Choose what comes first in the command menu. |
+| Tabs | Off | Keeps open requests, issues and local repositories in a tab strip. |
+| Start with the sidebar hidden | Off | The sidebar is closed when Kensa opens. |
+| Peek at the sidebar on hover | On | Point at the left edge to slide the hidden sidebar over the page. |
+| Start when I sign in | Your answer in the installer | Windows only. The installer asks once. Windows keeps this choice, not Kensa. |
+| Start hidden in the tray when the computer starts | On | Applies when Kensa starts with Windows. |
+| Keep running in the tray when I close the window | Off | Closing hides Kensa. Quit from the tray icon. |
+| Keep the window on top | Off | Kensa stays above other windows. |
+| Ask before destructive actions | On | A question before a discard or a delete. |
+| Check for updates automatically | On | Looks shortly after start and every six hours. Installing always asks you first. |
+| Version | Current version | **Check for updates** looks now. |
+| Local cache | None | Diffs and file versions kept on disk. Kensa keeps the cache under 512 MB. **Clear cache** empties it. |
+| Export settings, Import settings | None | Save or load a JSON file. Accounts, tokens and caches are not in it. |
+| Reset all settings | None | Puts every setting back to its default. Accounts and local repositories stay. |
+
+## Privacy
+
+See [Privacy and security](/docs/privacy-and-security#privacy-mode).
+
+| Option | Default | Description |
+| --- | --- | --- |
+| Mode | Off | Off, Blur or Hide. Blur shows a detail again when you point at it. Hide removes it. |
+| What to cover | All kinds on | Names and usernames, Avatars, Email addresses, Hosts, repositories and paths, Merge request and issue titles, Descriptions and comments, Branch names and commit messages, and Tokens, expiry dates and addresses in the dev toolbar. |
+| Cover the window when it loses focus | Off | Blurs everything while another window is in front. |
+| Shortcut | `Ctrl Shift P` or `⌘⇧P` | Turns privacy mode on as blur, and off again. |
+
+## Uploads
+
+Sends pasted and dropped files to a bucket you own, not to the host. Works with Amazon S3, Cloudflare R2, Backblaze B2 and MinIO.
+
+| Option | Default | Description |
+| --- | --- | --- |
+| Use for all pasted and dropped images and files | Off | Needs the bucket and the secret key first. |
+| Endpoint | Empty | For example `https://account.r2.cloudflarestorage.com`. Empty means Amazon S3. |
+| Bucket name | Empty | The bucket must already exist. |
+| Region | Empty | For example `us-east-1`. Cloudflare R2 uses `auto`. |
+| Path prefix | Empty | A folder in the bucket, such as `kensa/`. |
+| Public URL prefix | Empty | The address readers open files at. Empty uses the bucket address. |
+| Path-style addressing | Off | Puts the bucket in the path. MinIO needs this. |
+| Access key ID | Empty | Not a secret. Saved in Kensa settings. |
+| Secret access key | None | Kept in the OS keychain only. |
+| Test the bucket | None | Uploads a tiny text file and shows its address. |
+
+On GitHub, which has no API for attachments, Kensa can commit an uploaded file to a branch of the repository when you allow it. That branch is named `kensa-uploads` by default.
+
+## Next steps
+
+- [Keyboard shortcuts](/docs/shortcuts): see every default key.
+- [Notifications](/docs/notifications): learn what notifies and what stays quiet.
+- [Privacy and security](/docs/privacy-and-security): see what leaves your computer.

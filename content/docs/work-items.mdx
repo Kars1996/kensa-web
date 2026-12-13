@@ -1,0 +1,117 @@
+---
+title: Work with Azure Boards work items
+description: List, filter, edit and create Azure Boards work items in Kensa, and link them to pull requests and commits.
+---
+
+Kensa reads and edits Azure Boards work items on the **Issues** page. After this page you can find your work, change fields from the keyboard, and link work items to pull requests and commits.
+
+<Callout type="info">
+Work items need a connected Azure DevOps organisation. GitLab and GitHub issues are not supported. Without Azure, the page reads **Issues need an Azure DevOps account**.
+</Callout>
+
+## Prerequisites
+
+- An Azure DevOps connection with the **Work Items** (read and write) scope. See [Connect a host](/docs/connect-a-host).
+
+## Open the list
+
+Choose **Issues** in the sidebar. The page lists work items grouped by status.
+
+| Group | Meaning |
+| --- | --- |
+| **In progress** | Started |
+| **Todo** | Planned |
+| **Backlog** | Not planned yet |
+| **Done**, **Canceled** | Closed. These groups start collapsed, and **Show closed** controls whether closed items appear. |
+
+Each row shows priority, number, status, title, project, estimate, assignee and updated time. Use **Display** to choose which properties show.
+
+### Scope
+
+**Which issues** picks the set Kensa loads.
+
+| Scope | Lists |
+| --- | --- |
+| **Assigned to me** | Items assigned to you |
+| **Sprint** | Items in the current sprint |
+| **Recent** | Recently changed items |
+| **Created by me** | Items you created |
+| **All** | Everything you can see |
+
+The host's total can be larger than what is loaded. Choose **Load more** for the rest.
+
+### Layout and grouping
+
+- Switch between **List** and **Board**. On the board, drag a card to another column to change its status. A column can refuse a move with **This kind of issue cannot be in this state**.
+- **Grouping** offers **Flat list**, **Grouped by status** and **Parent tree**. The tree shows parents and their sub-issues, with `N/M done` counts.
+
+## Filter and save views
+
+1. Choose **Filter**, then **Add filter…**.
+2. Pick a field: **Status**, **Assignee**, **Priority**, **Labels**, **Project**, **Type**, **Iteration**, **Pull request** or **Updated**.
+3. Pick an operator such as **is**, **is not**, **is any of** or **is none of**, then the values.
+
+Use **Search issues** to search by title, number or label. To keep a set of filters, choose **Views**, then **Save current view…**, and give it a name. Choose **Reset filters** to clear them.
+
+## Change fields
+
+Select a row and use the keys below. Each opens a picker. With several rows selected, the change applies to all of them.
+
+| Key | Action |
+| --- | --- |
+| `J` / `K` | Move down or up |
+| `X` | Select the row |
+| `Space` | Peek at the item without leaving the list |
+| `S` | Set **Status** |
+| `A` | **Assign…** |
+| `P` | Set **Priority** |
+| `L` | Set **Labels** |
+| `E` | **Rename** |
+| `Delete` | **Delete…** |
+| `C` | Create an issue |
+| `/` | Search |
+| `F` | Filter |
+| `R` | Refresh |
+| `V` | Switch between list and board |
+
+The full list is in [Shortcuts](/docs/shortcuts).
+
+Deleting asks first. The item goes to the Azure recycle bin. Its sub-issues stay and lose their parent.
+
+## Open a work item
+
+Select a row to open the detail page. It has these parts.
+
+- **Properties**: status, priority, assignee, labels, iteration, project, type, estimate and parent.
+- **Description**, which you edit with **Edit** and **Save**.
+- **Sub-issues**, with `N of M done`.
+- **Pull requests** that are linked to the item.
+- **Activity**: the history of changes, and comments. You can **Comment**, edit and delete your own comments. Deleting a comment cannot be undone.
+
+## Link pull requests and commits
+
+A link can be made from either side.
+
+- On a work item, choose **Link pull request**. Search the pull requests in your inbox, or choose **From Azure DevOps** to search Azure itself. Choose **Unlink pull request** to remove a link.
+- On a pull request, the overview lists the work items it is linked to.
+- In a local repository, the commit box offers **Link a work item** when `origin` is a connected Azure organisation. Kensa suggests the number from the branch name.
+- On a pushed commit in **History**, choose **Link to work item…**. The link is saved on the work item.
+- An unpushed commit cannot be linked yet. Kensa adds `#id` to the message instead, and Azure links it when you push.
+
+## Start work on an item
+
+Choose **Work on this** on a work item or request to reach the right clone and branch in one step. Kensa builds the branch name from a template. The default is `{type}/{id}-{slug}`. It can also set the item to in progress and assign it to you. It asks first by default.
+
+## Create a work item
+
+1. Choose **Create issue**, or press `C`.
+2. Pick the **Account**, **Project** and **Type of work item**. Each type has its own states and fields.
+3. Enter a **Title**. Add a description, assignee, priority and labels if you like.
+4. Choose **Create issue**.
+
+Turn on **Create more** to keep the dialog open for the next item.
+
+## Next steps
+
+- [Connect Azure DevOps](/docs/connect-a-host#azure-devops)
+- [Link commits from a local repository](/docs/local-repositories)

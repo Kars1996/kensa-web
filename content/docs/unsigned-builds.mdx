@@ -1,0 +1,81 @@
+---
+title: Opening unsigned builds
+description: Open the Kensa installer on Windows past SmartScreen and the macOS app past Gatekeeper, why the builds are unsigned, and how to check your download.
+---
+
+The Kensa installers are not code-signed yet. Windows and macOS warn about them. This page shows how to open them, and how to check that your download is the file from the release.
+
+## Why the builds are unsigned
+
+The Windows installer has no code-signing certificate. The macOS app is not notarised. Windows and macOS therefore treat both as coming from an unknown developer. The warnings are expected, and they do not mean the file is damaged.
+
+Updates that Kensa installs itself are different. Those are signed, and Kensa checks the signature before it installs. See [Privacy and security](/docs/privacy-and-security#updates).
+
+## Download the installer
+
+1. Open the [Kensa releases page](https://github.com/Kars1996/kensa/releases).
+2. Under the newest release, open **Assets**.
+3. Download the file for your system:
+   - Windows: `Kensa_<version>_x64-setup.exe`
+   - macOS: the `.dmg` file. It runs on Apple silicon and Intel Macs.
+
+Download only from this page.
+
+## Verify your download
+
+The release does not include a checksum file. GitHub shows a SHA-256 digest next to each asset, so you can compare it with the file you downloaded.
+
+On Windows, in PowerShell:
+
+```powershell
+Get-FileHash .\Kensa_<version>_x64-setup.exe -Algorithm SHA256
+```
+
+On macOS, in Terminal:
+
+```bash
+shasum -a 256 ~/Downloads/Kensa_<version>_universal.dmg
+```
+
+Replace the file name with the name of the file you downloaded. The hash must match the digest that GitHub shows. If it does not match, delete the file and download it again.
+
+## Open the installer on Windows
+
+When you run the installer, Windows SmartScreen can show "Windows protected your PC".
+
+1. Click **More info**.
+2. Click **Run anyway**.
+3. Follow the installer.
+
+The installer works for the current user only and needs no administrator rights. It checks that Git is installed, and asks whether to start Kensa when you sign in to Windows. A silent install answers "No" to both questions.
+
+## Open the app on macOS
+
+Gatekeeper blocks an app that is not notarised the first time you open it.
+
+1. Open the `.dmg` and drag **Kensa** to **Applications**.
+2. In **Applications**, right-click **Kensa** and choose **Open**.
+3. In the dialog, click **Open**.
+
+On macOS 15 and later, the right-click step may not offer **Open**. Use this instead:
+
+1. Try to open Kensa once. macOS says it cannot verify the app. Click **Done**.
+2. Open System Settings › Privacy & Security.
+3. Scroll to **Security**. Next to the message about Kensa, click **Open Anyway**.
+4. Enter your password or use Touch ID, then click **Open**.
+
+macOS remembers your choice. Later launches open normally.
+
+<Callout type="warn">
+If macOS says Kensa "is damaged and can't be opened", the download carries a quarantine flag. Check the hash first. If it matches, run `xattr -d com.apple.quarantine /Applications/Kensa.app` in Terminal and open Kensa again.
+</Callout>
+
+## After you install
+
+Kensa needs `git` on your PATH for local repositories. Then connect a host. See [Connect a host](/docs/connect-a-host).
+
+## Next steps
+
+- [Getting started](/docs/getting-started): finish setup.
+- [Known limitations](/docs/known-limitations): see what else is not done yet.
+- [Troubleshooting](/docs/troubleshooting): fix an install that fails.

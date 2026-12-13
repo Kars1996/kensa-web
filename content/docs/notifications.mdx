@@ -1,0 +1,100 @@
+---
+title: Notifications
+description: What Kensa notifies you about, what it leaves quiet, how pop-ups, red dots and sounds work, and how quiet hours and pause behave.
+---
+
+Kensa tells you when a review request needs you. It does this in three ways: a system pop-up, a red dot, and a sound. You can turn each way on or off for each event.
+
+Kensa finds events when it checks your hosts. The default is every 60 seconds with the window open and every 300 seconds in the background. See [Settings](/docs/settings#accounts--hosts) to change this.
+
+## What notifies
+
+| Event | When it happens | Pop-up title |
+| --- | --- | --- |
+| Review requests | A request appears with the reason "Asked you to review". | Review requested |
+| Re-reviews | New commits land on a request you are reviewing. | New commits to review |
+| Mentions and replies | Someone mentions you on a request. | You were mentioned |
+| New comments | The comment count grows on a request you wrote or are reviewing. | New comments |
+
+The pop-up shows the request title, the project and the request number.
+
+## What does not notify
+
+- Your own comments. When the newest comment on a request is yours, Kensa stays quiet.
+- Requests that were already in your list. Kensa compares each check with the one before it, so the first load is not news.
+- Approvals, changes requested, pipeline results and merges. These have sounds, but no pop-up or red dot. See [Sounds](#sounds).
+- Anything while Kensa is closed. To keep notifications coming, keep Kensa running. Turn on **Keep running in the tray when I close the window** in Settings › General.
+
+## Pop-ups, red dots and sounds
+
+| Channel | What it does | Default |
+| --- | --- | --- |
+| Pop-up | A system notification. The first time, your operating system may ask for permission. | On for all four events |
+| Red dot | A red dot beside the page in the sidebar, and a mark on the request until you look at it. | On for all four events |
+| Sound | A short sound. | Off for the four events above |
+
+Mentions and new comments share one Pop-up switch. Changing one changes the other.
+
+A red dot shows even when the system does not allow pop-ups.
+
+When many requests arrive at once, Kensa sends one pop-up instead of many. With more than three, it says "N merge requests need your attention".
+
+## Sounds
+
+Each event has its own voice, so you can tell them apart by ear. Pick a voice in Settings › Notifications.
+
+| Event | Default voice | On by default | When it plays |
+| --- | --- | --- | --- |
+| Review requests | Soft chime | No | Someone asks you to review. |
+| Re-reviews | Bell | No | New commits land on a request you review. |
+| Mentions | Call | No | Someone mentions you. |
+| New comments and replies | Double tap | No | A new comment arrives. |
+| Approval received | Rising notes | Yes | Someone approves a request you wrote. |
+| Changes requested | Low knock | Yes | A reviewer asks for changes on a request you wrote. |
+| Pipeline passed | Ping | Yes | A pipeline you follow finishes green. |
+| Pipeline failed | Falling notes | Yes | A pipeline you follow fails. |
+| Merged | Fanfare | Yes | A request you follow is merged. |
+| Push with checks | Pop | Yes | A push finishes. See below. |
+| Snooze | Glide down | Yes | You snooze a request. |
+
+The Push sound follows Settings › Editor and local repos › **Play a sound when a push succeeds**. The default plays it only when hooks ran.
+
+Set the volume with **Volume**. The default is 70. Turn on **Mute while Kensa is focused** to stay silent while the window is in front.
+
+## Quiet hours and pause
+
+| Control | Effect |
+| --- | --- |
+| Quiet hours | Between the two times you set, Kensa shows no pop-ups and plays no sounds. Red dots still show. The default is 22:00 to 08:00, and the switch is off. |
+| Pause for one hour | From the tray: **Pause notifications for 1 hour**. Pop-ups and sounds wait until the hour ends. Red dots still show. |
+
+The end of quiet hours can be earlier than the start. A range of 22:00 to 08:00 runs overnight.
+
+## Tray and taskbar signs
+
+Kensa shows when something is waiting.
+
+| Place | Sign |
+| --- | --- |
+| Windows taskbar | A red dot on the Kensa icon while something waits. |
+| macOS Dock | A badge with the number of unread requests while something waits. |
+| Tray or menu bar icon | A click opens the "Waiting on you" list, or "Nothing is waiting on you." |
+
+The tray list has these actions:
+
+- **Open Kensa**
+- **Snooze all until morning**: snoozes your review requests until the hour you set in **Snooze until**.
+- **Pause notifications for 1 hour**
+- **Quit Kensa**
+
+The tray is a small Kensa window. A left click opens the list. A right click opens a menu.
+
+## Privacy mode
+
+A system notification cannot blur, so Kensa keeps it generic while privacy mode is on. The pop-up says "Something needs your attention", or "N requests need your attention" for several. See [Privacy and security](/docs/privacy-and-security#privacy-mode).
+
+## Next steps
+
+- [Settings](/docs/settings#notifications): change channels, voices and quiet hours.
+- [The inbox](/docs/inbox): see how Kensa decides what waits on you.
+- [Troubleshooting](/docs/troubleshooting): fix missing notifications.

@@ -1,0 +1,86 @@
+---
+title: Troubleshoot common problems
+description: Find an error message or symptom, learn its cause, and apply the fix. Covers certificates, tokens, git, rate limits, an empty inbox and the cache.
+---
+
+Use this page when Kensa shows an error or a list looks wrong. Find the message in the first column. Messages are quoted as Kensa shows them.
+
+<Callout type="info">
+Kensa shows the host's own reason on a failed load, with the host, the request path and the HTTP status. Choose **Copy details** to put them in a bug report, or **Show in the network log** in debug builds.
+</Callout>
+
+## Connection and token errors
+
+| Symptom or message | Cause | Fix |
+| --- | --- | --- |
+| `GitLab rejected the request (HTTP 401)` or `(HTTP 403)`. `Check that the token is current, has the api scope, and that you may do this.` | The token expired, was revoked, lacks `api`, or your role is too low. | Create a new token with `api` and `read_repository`. Use **Replace token** in Settings, **Accounts & hosts**. You need Developer or higher. |
+| `GitLab did not find that (HTTP 404). Check the address, and that the token may see this project.` | Wrong address, or the token cannot see that project. | Check **Instance URL**. Confirm the token's user is a member of the project. |
+| `GitHub rejected the token (HTTP 401)`. `Check that it is current and may read pull requests.` | The token expired or lacks read access to pull requests. | Create a token with read access to pull requests and contents. Replace it. |
+| `GitHub did not find that (HTTP 404). Check that the token may see this repository.` | A fine-grained token does not include that repository. | Add the repository to the token. |
+| `Azure DevOps rejected the token (HTTP …)`. `Check that it is current and has the scopes Kensa needs.` | The token expired or lacks a scope. | Create a token with Code, Pull Request Threads and Work Items, each read and write. |
+| `Azure DevOps answered with a sign-in page` | Azure treated the token as signed out. | Create a new token for the right organisation and replace it. |
+| `Enter the address of your GitLab.` | The **Instance URL** is empty. | Enter the address, for example `gitlab.example.com`. |
+| A token warns `This token expires in N days`, or `has expired` | The host reports an expiry date. | Create a new token and use **Replace token** before it expires. |
+
+## Network and certificate errors
+
+| Symptom or message | Cause | Fix |
+| --- | --- | --- |
+| `Could not reach the host. Check the address, your network and the CA file.` | The address is wrong, the network or VPN is down, or the certificate is not trusted. | Check the address and VPN. On a private server, add your CA file. See [Connect a host](/docs/connect-a-host#private-certificate-authority). |
+| `The host did not answer in time.` | The host is slow or blocked. | Check the VPN and try **Refresh**. |
+| `The connection failed.` | Another connection failure. | Retry. Check proxies and firewalls. |
+| `Could not reach GitHub. Check your network.` and `Could not reach Azure DevOps. Check your network.` | No route to the host. | Check the network and the VPN. |
+| `Cannot read the CA file` | The path is wrong or unreadable. | Pick the file again with **Browse…**. |
+| `The CA file is not a PEM bundle.` | The file is in another format. | Export the CA certificate as PEM text, which begins with `-----BEGIN CERTIFICATE-----`. |
+| `<host> sent an answer for <path> that Kensa could not read` | The host answered in a form Kensa does not expect. This is a Kensa bug, or a host version it does not know. | Choose **Copy details** and open an issue on the [issue tracker](https://github.com/Kars1996/kensa/issues). |
+
+Kensa never turns certificate checks off, so a certificate error cannot be silenced. Add the CA instead.
+
+## Rate limits
+
+| Symptom | Cause | Fix |
+| --- | --- | --- |
+| Loads fail with `answered with 429`, or lists stop updating. | The host limits requests. | Wait a few minutes. A host that sends a `Retry-After` header says how long. Raise the **Check for changes** intervals for that instance under Settings, **Accounts & hosts**. |
+
+Kensa caches GitHub answers with ETags, so the inbox costs only a handful of requests per sync. Kensa has no dedicated rate-limit screen outside the debug-build network log.
+
+## Git errors
+
+| Symptom or message | Cause | Fix |
+| --- | --- | --- |
+| `Git was not found on your PATH.` or `could not run git` | `git` is not installed, or is not on `PATH`. | Install [Git](https://git-scm.com/downloads). Restart Kensa so it reads the new `PATH`. |
+| `<path> is not a git repository.` | The folder has no `.git`. | Pick the repository root. |
+| `git <command> timed out` | A read took more than 60 seconds. | Check the repository size and disk. Retry. |
+| `Stopped: nothing was printed for N min. A hook may be stuck.` | A hook was silent past the limit. | Fix the hook, or raise the limit under Settings, **Editor and local repos**. |
+| `The hook could not find "<name>"` | A hook runs a tool that is not on the PATH Kensa saved. | Restart Kensa after you install the tool. |
+| `The remote did not accept your sign-in` | Your Git credentials are wrong. | Update the token or SSH key in your Git credential manager. Kensa's own tokens are not used for `git`. |
+| `The remote has newer commits` | Someone pushed first. | **Pull and push again**. |
+| `Another git command is running` | A lock file remains. | Close other git tools. Delete `.git/index.lock` only if none is running. |
+| `Git does not know who you are` | No `user.name` or `user.email`. | Run the two `git config --global` commands Kensa shows. |
+
+## The inbox is empty or blank
+
+| Symptom | Cause | Fix |
+| --- | --- | --- |
+| `Connect GitLab to see your reviews` | No host is connected. | Add a connection. See [Connect a host](/docs/connect-a-host). |
+| `Nothing is waiting on you` | No request lists you, or the first sync has not finished. | Wait a minute. New requests appear within a minute. Press **Refresh**. |
+| Requests you expect are missing | A filter, the focus switch or a snooze is hiding them. | Clear **Filter by** chips. Set the focus switch to **All accounts**. Check **Snoozed**. |
+| `Offline`, `No connection. Showing the last saved list.` | Kensa cannot reach a host. | Restore the network. The list refreshes on the next sync. |
+| A request is missing from **Reviewing** or **Mentions** | These markers exist for GitLab, and **Reviewing** also for Azure DevOps. | See [Read the inbox](/docs/inbox). |
+| A request does not load: `Could not load this request` | See the HTTP status shown with it. | 401 or 403: token. 404: access or address. Network: VPN. |
+
+## Cache and storage
+
+Kensa keeps settings, local repository paths, inbox rows and cached diffs in its app data folder. On Windows that is `%APPDATA%\com.kensa.app`. On macOS it is the app's folder under `~/Library/Application Support`. The database file is `kensa.db`. Tokens are in your system keychain, not in this folder.
+
+The diff cache holds commit patches, file versions and request diffs. Kensa keeps it under 512 MB and removes the oldest entries first.
+
+| Symptom | Fix |
+| --- | --- |
+| A diff looks stale or wrong | Open Settings, **General**, then choose **Clear cache**. The data loads again from the host or git. |
+| The disk fills up | Clear the cache. It never grows past 512 MB. |
+| Settings behave oddly | Open Settings, General, **Reset all settings**. Accounts and local repositories stay. You can **Export settings** first. |
+
+## Still stuck
+
+Collect the error text with **Copy details**, then open an issue on the [issue tracker](https://github.com/Kars1996/kensa/issues). Do not paste tokens.

@@ -1,0 +1,116 @@
+---
+title: Work with local repositories
+description: Add a repository, read your unpushed commits, then stage, commit, push, pull, browse history, reword and undo, all inside Kensa.
+---
+
+Local repositories sit in the same sidebar as your reviews. Use them to read your own commits before they leave your machine. Kensa runs your own `git`, so your config, credentials, hooks and signing apply. It never commits or pushes unless you ask.
+
+## Prerequisites
+
+- `git` on your `PATH`. Without it Kensa reports `Git was not found on your PATH.`
+- A folder that holds a git repository.
+
+## Add a repository
+
+1. In the sidebar, under **Local repositories**, choose **Add local repository…**.
+2. Pick a folder in the **Choose a git repository** dialog.
+
+If the folder is not a repository, Kensa reports `<path> is not a git repository.`
+
+To get a repository from a host instead, choose **Clone a repository**. Pick a **Host** and search, or paste an **Address**. Choose a folder under **Clone into**, then **Clone**. Kensa adds the clone to your local repositories.
+
+Choose **Remove from Kensa** on a repository to drop it from the sidebar. This does not delete the folder.
+
+You can also let Kensa find clones during setup, or under Settings, **Editor and local repos**. That page matches each connected project to a folder and shows **Found**, **Not cloned**, **Remote doesn't match** (with **Fix remote**) and **Locate…**.
+
+## The repository page
+
+Each repository has four tabs.
+
+| Tab | Use it to |
+| --- | --- |
+| **Changes** | Stage files and write a commit |
+| **History** | Browse commits as a graph |
+| **Branches** | Compare branches with their base |
+| **Preview** | See what a push and a request would show |
+
+The toolbar has the branch picker, **Fetch**, **Pull**, **Push** (or **Publish branch**) and **Create pull request**. It shows counts such as `2 ahead` and `1 behind`.
+
+## Review your unpushed commits
+
+1. Open the repository and choose **History**.
+2. Commits that are not on the remote carry an **unpushed** tag. The footer counts them, for example `3 not pushed`, or reads **All pushed**.
+3. Select a commit to read its diff.
+4. Choose **Preview** to see the whole branch against its base. It shows how many commits a push sends, how many files they change, and any [flags](/docs/flags) the changes would trigger. **No flag rule matches these changes.** appears when none do.
+
+To read your working changes, open **Changes** and select a file.
+
+## Stage, commit, push and pull
+
+1. Open **Changes**. Files are listed under **Staged changes** and **Changes**.
+2. Choose **Stage file**, or **Stage all**. Use **Unstage file** or **Unstage all** to reverse it.
+3. In the commit box, write the **Summary (required)**. Add a **Description** and **Co-authors** if you like.
+4. Choose **Commit to \<branch\>**.
+5. Choose **Push**, or press `Ctrl P` (`⌘P`). Use **Publish branch** for a branch that is not on the remote.
+6. Choose **Pull**, or press `Ctrl Shift L` (`⌘⇧L`), to bring in new commits.
+
+If nothing is staged, the box says `Nothing is staged, so this commits all N changes.` Use **Fetch** to download what others pushed without changing your files.
+
+Right-click a file to **Add to .gitignore**, **Copy path**, **Show in folder** or **Discard changes…**. Discarding cannot be undone, so Kensa asks first.
+
+Switching branches with uncommitted changes opens a prompt. Choose **Stash and switch** to set the changes aside in a stash, or **Cancel**.
+
+### Hooks and checks
+
+Commit and push run your git hooks. A checks panel shows their output. When a hook fails, Kensa names the cause and offers a fix.
+
+| Failure | Typical action offered |
+| --- | --- |
+| A hook stopped it | **Run again**, or **Skip hooks once…** after a confirmation |
+| **The remote has newer commits** | **Pull and push again** |
+| **This branch is not on the remote yet** | **Set upstream and push** |
+| **Both sides have new commits** | **Pull with rebase** |
+| **The branch is protected** | Push to a new branch and open a pull request |
+| **Git does not know who you are** | Run `git config --global user.name` and `user.email` once |
+| **Another git command is running** | Close other git tools. A stale `.git/index.lock` can be deleted. |
+
+Kensa stops a hook that prints nothing for 10 minutes by default. Change this, the panel behaviour and the default for `--no-verify` under Settings, **Editor and local repos**, in the **Hooks and checks** group. Leave **Skip hooks by default** off unless you run the checks another way.
+
+## Browse history
+
+**History** draws the commit graph. Use **Search by message, author, hash or branch**, or **Filters** to narrow by message, author, file, dates or branch scope. **Jump to the commit you are on** scrolls to `HEAD`. A file filter follows the file across renames.
+
+Right-click a commit for these actions.
+
+| Action | Effect |
+| --- | --- |
+| **Copy commit hash**, **Copy message** | Copies it |
+| **Compare with HEAD…** | Shows what changes from that commit to the one you are on |
+| **Create branch here…** | Starts a branch at that commit and switches to it |
+| **Check out this commit…** | Detaches `HEAD` |
+| **Cherry-pick onto this branch…** | Applies it as a new commit. A conflict is undone, so nothing is left half done. |
+| **Revert this commit…** | Adds a new commit that undoes it. Safe on a pushed commit. |
+| **Reset branch to here** | **Soft**, **Mixed** or **Hard**. Hard discards changes and needs a confirmation. |
+
+<Callout type="warn">
+A reset after a push needs a force push to publish. Kensa warns when the commits are on a remote branch. Other people who have the branch would have to update theirs.
+</Callout>
+
+## Reword or undo your last commit
+
+These two actions apply to the latest commit, and only while it is unpushed. Right-click it in **History**.
+
+- **Edit message…** changes the message. Choose **Save message**. Nobody else has the commit, so nothing is rewritten for others.
+- **Undo this commit (keep the changes)** removes the commit and keeps its changes in your files.
+
+For an older commit, or one that is pushed, these entries are hidden. Use **Revert this commit…** or **Reset branch to here** instead.
+
+## Link work items on Azure DevOps
+
+When the repository's `origin` is a connected Azure DevOps organisation, the commit box offers **Link a work item**. Kensa suggests the number from the branch name and writes `Related work items: #1234` into the message. See [Work items](/docs/work-items).
+
+## Next steps
+
+- [Set the editor Kensa opens files in](/docs/editors)
+- [Set up flags for your own branches](/docs/flags)
+- [Fix a git error](/docs/troubleshooting)

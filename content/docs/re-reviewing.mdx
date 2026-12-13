@@ -1,0 +1,55 @@
+---
+title: Re-review a request
+description: Review only what changed since your last comment, and learn when viewed marks reset.
+---
+
+When an author pushes after your review, you do not need to read the whole request again. Kensa can show only the pushes made after your last comment. After this page you can open that view and predict which viewed marks survive a push.
+
+## How "since your review" works
+
+Kensa finds your last comment on the request, ignoring system notes. It then finds the version that was current at that time.
+
+- If the request has newer versions, the scope bar shows a pill that reads **Changed since your review**, with the number of new commits, for example `2 new commits`.
+- The commit picker lists **Since your review**, and marks each commit made after your last comment with **New**.
+- If you have never commented, or nothing was pushed since, neither appears.
+
+<Callout type="info">
+Kensa measures from your last comment, not from the last time you opened the page. Leave a comment when you finish a round so the next round starts from there.
+</Callout>
+
+## Open only the new changes
+
+1. Open the request and go to **Changes**.
+2. Choose the **Changed since your review** pill, or pick **Since your review** in the commit picker.
+3. Read the files. The diff now shows only the pushes after your last comment.
+
+To return to the whole request, choose **Show all changes**.
+
+To open every re-review on the new changes automatically, turn on **Open re-reviews on what changed** in Settings, **Diff and review**. It applies once, when the page opens.
+
+You can also pick any two versions yourself with **Compare versions**. See [Review a request](/docs/reviewing#read-one-commit-at-a-time).
+
+## Viewed marks after a push
+
+Kensa stores each viewed mark with a signature of that file's own changes.
+
+- A push that does not touch the file leaves the mark in place.
+- A push that changes the file's hunks resets the mark.
+
+You can change this under Settings, **Diff and review**, **When a viewed file changes**.
+
+| Option | Effect |
+| --- | --- |
+| **Unmark it** (default) | A changed file loses its mark |
+| **Keep the mark** | A marked file stays marked after it changes |
+
+Marks are stored per request on your machine, not on the host.
+
+## Be told about new pushes
+
+Kensa can notify you when new commits land on a request you are reviewing. Turn on **Re-reviews** under Settings, Notifications. See [Notifications](/docs/notifications).
+
+## Next steps
+
+- [Submit a review](/docs/submitting-a-review)
+- [Tune viewed marks](/docs/settings)

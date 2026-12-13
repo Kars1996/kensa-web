@@ -1,0 +1,146 @@
+---
+title: Architecture for contributors
+description: How Kensa is built with Tauri 2, a Rust core and a React UI, how a request flows, the repository layout, and how to build, run and release it.
+---
+
+This page is for people who want to read or change the Kensa code. You do not need it to use Kensa.
+
+## The stack
+
+Kensa is a Tauri 2 desktop app. A Rust core does the network, git, disk and secrets work. A React 19 UI in the system web view draws the result.
+
+| Layer | Technology | Job |
+| --- | --- | --- |
+| Shell | Tauri 2 and its plugins | Windows, tray, notifications, updater, dialogs, single instance |
+| Core | Rust on Tokio | Network, git, SQLite, keychain, editors |
+| UI | React 19, Vite, TanStack Router and Query | Draws the state and calls typed commands |
+| Diffs | `@pierre/diffs` | Draws diffs. Kensa caches them by commit. |
+| Typed IPC | `tauri-specta` | Generates `src/lib/bindings.gen.ts` from the Rust commands |
+
+The main Rust crates are `reqwest` with rustls for HTTP, `sqlx` for SQLite, `gix` for reading git, `keyring` for secrets, and `serde` for data.
+
+The rule that shapes the code is this: Rust owns all network, git, disk and secrets work. The UI only renders and calls commands.
+
+## How a request flows
+
+1. A route or component calls a generated command through `@/lib/ipc`, for example to load a merge request.
+2. The command in `src-tauri/src/commands/` checks its input and asks the store for cached rows. Cached rows return at once.
+3. If the data is stale, the core asks the provider for fresh data and writes it to SQLite.
+4. The core emits an event. The UI listener invalidates the matching TanStack Query, and the query reads again.
+5. A write, such as a comment or an approval, goes through the same command path. It happens only when you click.
+
+Kensa never pushes, posts, approves or merges without an explicit click.
+
+## Providers
+
+Each host has its own client in `src-tauri/src/providers/`: `gitlab.rs`, `github.rs` with `github_pulls.rs`, and `azure*.rs` for Azure DevOps pull requests and Boards. A `HostKind` value (`Gitlab`, `Github`, `Azure`) answers what each host can do, for example whether it has draft comments, assignees or suggestions. The UI asks `HostKind` and does not branch on the host name.
+
+Each GitLab instance can have its own CA bundle. The core builds one HTTP client for each instance with that trust. There is no switch that turns TLS checks off.
+
+## Local git
+
+Kensa reads repositories with `gix`. It writes through your own `git` binary, so your config, credentials, hooks and signing apply.
+
+- Reads have a short timeout.
+- Writes (commit, push, pull, merge, rebase, cherry-pick, checkout, reset) stream their output. Kensa stops one only after a stretch of silence, because hooks can run for minutes. The default is 10 minutes.
+- Reword, squash and drop run as a non-interactive `git rebase` with a generated todo list. Kensa makes a backup ref first.
+- A cancel stops the whole process tree.
+
+## Storage and cache
+
+All state lives in one SQLite database, `kensa.db`, in the app data folder. Migrations are numbered SQL files in `src-tauri/migrations/`. Secrets never go in SQLite. They go in the OS keychain.
+
+A blob cache holds diffs and file versions by commit. It keeps at most 512 MB and deletes the oldest rows first. See [Privacy and security](/docs/privacy-and-security#the-cache).
+
+Settings are saved as typed JSON by key. The defaults of every setting live in `src/constants/settings.ts`.
+
+## Flags
+
+Flags are plain rules that run in the UI when a diff loads. `src/lib/flags.ts` holds the matching and `src/constants/flags.ts` holds the built-in rules. `src/lib/kensa-config.ts` reads and writes `.kensa.yml`. See [How flags work](/docs/flags).
+
+## IPC
+
+Commands are Rust functions with `#[tauri::command]` and `#[specta::specta]`. A build step writes their types to `src/lib/bindings.gen.ts`. Never edit that file by hand. The UI never calls `invoke` directly.
+
+To regenerate the bindings, run this in `src-tauri/`:
+
+```bash
+KENSA_EXPORT_BINDINGS=1 cargo run
+```
+
+## Repository layout
+
+| Path | Holds |
+| --- | --- |
+| `src/routes/` | Pages: inbox, merge request, local repository, issues, settings, onboarding |
+| `src/components/` | The shell, diff views, flags, threads and brand parts. `ui/` holds the shadcn primitives. |
+| `src/hooks/` | React hooks |
+| `src/lib/` | Helpers, queries, the flags engine, `.kensa.yml`, sounds |
+| `src/constants/` | Settings defaults, shortcuts, flags, and `copy.ts` with every user-facing string |
+| `src-tauri/src/commands/` | The commands the UI can call |
+| `src-tauri/src/providers/` | GitLab, GitHub and Azure DevOps clients |
+| `src-tauri/src/git/` | Status, diffs, history, clone, commit edits, hooks, editors |
+| `src-tauri/src/store/` | SQLite: settings, repositories, inbox rows, cached diffs |
+| `src-tauri/src/lsp/` | The language server client |
+| `src-tauri/src/tray.rs` | The tray icon and its pop-up windows |
+| `src-tauri/migrations/` | Database migrations |
+| `tools/kensa-cli/` | A small command line for stacked GitHub pull requests |
+
+Other files that contributors use: `AGENTS.md` holds the project spec and code conventions, `PERFORMANCE.md` holds the rules that keep the UI at 60 frames per second, and `UTILS_REGISTRY.md` lists the shared helpers. Check the registry before you write a helper.
+
+## Code conventions
+
+- Components use the `function` keyword. Files are kebab-case.
+- No trailing commas. Single quotes. Two-space indentation.
+- Icons come from `react-icons/fa` and `react-icons/si`.
+- Every user-facing string lives in `src/constants/copy.ts`.
+- Comments are short, in active voice, and only explain a reason that the names cannot.
+- No backward-compatibility layers. Remove old paths when you replace them.
+
+## Build and run from source
+
+You need Node 22 or later, stable Rust, the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/) for your system, and `git`.
+
+```bash
+npm install
+npm run tauri dev
+```
+
+Build the installer:
+
+```bash
+npm run tauri build
+```
+
+Run the checks:
+
+```bash
+npm run typecheck
+npm run lint
+npm run format:check
+cargo clippy   # in src-tauri/
+cargo test     # in src-tauri/
+```
+
+CI runs the web checks, the Rust checks and the tests on every push to the main branch and on every pull request.
+
+Debug builds also show a dev toolbar with a network log, git log, cache and performance views, and switches to test notifications and the update prompt. Press `Ctrl Alt D` or `⌘⌥D` to show it.
+
+## Release
+
+1. Raise the version in `package.json`, `src-tauri/tauri.conf.json` and `src-tauri/Cargo.toml`.
+2. Commit, then tag and push the tag, for example `git tag v0.2.1 && git push origin v0.2.1`.
+3. The `release` workflow builds the Windows installer and a universal macOS app, signs the updates, and attaches `latest.json` to the release.
+
+Updates are signed with a key that is not in the repository.
+
+1. Generate a key with `npx tauri signer generate -w ~/.tauri/kensa.key`.
+2. Put the public half in `src-tauri/tauri.conf.json`.
+3. Add the private half as the `TAURI_SIGNING_PRIVATE_KEY` repository secret.
+
+If you lose the private key, installed copies can no longer update. Releases must be public, because the updater reads `latest.json` without a token. The signature covers the update, not the installer.
+
+## Next steps
+
+- [Known limitations](/docs/known-limitations): see what the code does not cover yet.
+- [Settings](/docs/settings): see the options that the settings defaults drive.

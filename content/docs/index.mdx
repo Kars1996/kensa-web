@@ -1,0 +1,57 @@
+---
+title: Kensa documentation
+description: Kensa is a desktop app that gathers your GitLab, GitHub and Azure DevOps reviews in one list and runs on your machine.
+---
+
+Kensa is a desktop app for reviewing code on GitLab, GitHub and Azure DevOps. It puts every merge request and pull request that involves you in one list and says why each one is there. It opens a request in a review view built around what changed since you last looked.
+
+There is no Kensa server, no account and no telemetry. Tokens stay in your system keychain. The only network traffic is between the app and the hosts you connect.
+
+## Choose your path
+
+| You want to | Read |
+| --- | --- |
+| Install Kensa and start it | [Getting started](/docs/getting-started) |
+| Do a first review from start to finish | [Do your first review](/docs/first-review) |
+| Add a host or a token | [Connect a host](/docs/connect-a-host) |
+| Understand what the inbox lists | [Read the inbox](/docs/inbox) |
+| Read a diff, thread or file efficiently | [Review a request](/docs/reviewing) |
+| Review only what a push changed | [Re-review a request](/docs/re-reviewing) |
+| Send Comment, Approve or Request changes | [Submit a review](/docs/submitting-a-review) |
+| Read your own commits before you push | [Local repositories](/docs/local-repositories) |
+| Work with Azure Boards | [Work items](/docs/work-items) |
+| Put risky files first | [Flags](/docs/flags) |
+| Fix an error | [Troubleshooting](/docs/troubleshooting) |
+
+## What Kensa is
+
+- One inbox for review requests, assigned, yours and mentions, across every connected host.
+- A review view with unified or split diffs, commit-by-commit reading, version compare, inline threads and drafts.
+- Flags that put the files that need care first, and name the rule that matched.
+- Local repositories in the same sidebar, with staging, commit, push, pull and a history graph.
+- Azure Boards work items, linked to pull requests and commits.
+- A privacy mode that blurs or hides details for screen sharing.
+
+## What Kensa is not
+
+- Not a hosted team dashboard.
+- Not a CI manager. It shows pipeline status and can retry jobs on GitLab. It does not manage pipelines.
+- Not a conflict editor. It can rebase a request on GitLab, and it links to the host's own conflict editor.
+- Not a replacement for your host. Kensa sends only what you click: a comment, a review, a merge.
+
+## Concepts
+
+| Term | Meaning |
+| --- | --- |
+| Instance | One connection to a host: a GitLab server, GitHub, or an Azure DevOps organisation. You can connect several. |
+| MR | Merge request. GitLab and Azure DevOps use this idea. GitHub calls it a pull request. Kensa uses "request" for all of them. |
+| Flags | Rules by path or change size that mark files needing extra care. Each flag names its rule. See [Flags](/docs/flags). |
+| Changes since your review | The pushes made after your last comment on a request. See [Re-review a request](/docs/re-reviewing). |
+| Viewed marks | A per-file tick. A mark follows the file and resets when that file's own changes change. |
+| Local review | Reading your own unpushed commits and working changes in a local repository, before they leave your machine. |
+| Privacy mode | Blur or hide names, titles, branches and other details until you point at them. |
+| Work items | Azure Boards items. Kensa lists them on the **Issues** page and links them to pull requests and commits. |
+
+## Status
+
+Kensa is early software in daily use on GitLab. GitHub and Azure DevOps are thinner. See [Known limitations](/docs/known-limitations).

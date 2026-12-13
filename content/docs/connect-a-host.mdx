@@ -1,0 +1,101 @@
+---
+title: Connect a host
+description: Add GitLab, GitHub or Azure DevOps with a personal access token, use a private certificate authority, and rotate or remove tokens.
+---
+
+Kensa signs in with a personal access token. After this page you can connect each host, add several instances, and replace or remove a token.
+
+Kensa saves tokens in the Windows Credential Manager or the macOS Keychain. It never stores them in the app database or the webview.
+
+## Prerequisites
+
+- A personal access token from the host. The scopes are in the sections below.
+- For a private GitLab server: the address, and a `.pem` file if your company runs its own certificate authority.
+
+## Where to add a connection
+
+- During first launch, use the **Connect a host** step.
+- Later, open **Settings**, then **Accounts & hosts**, then **Add a connection**.
+
+## GitLab
+
+Works with GitLab.com and self-managed GitLab.
+
+1. In GitLab, create a personal access token with the `api` scope. The Settings dialog also asks for `read_repository`, so grant both.
+2. Make sure you have the Developer role or higher on the groups you review.
+3. In Kensa, choose **Add GitLab instance**.
+4. Enter **Instance URL**, for example `gitlab.example.com`. Kensa adds `https://` if you leave it out.
+5. Paste the token into **Personal access token**.
+6. Optional: choose **Browse…** and pick a CA bundle. See [Private certificate authority](#private-certificate-authority).
+7. Choose **Connect**.
+
+Kensa shows the signed-in user, the GitLab version, and how long the host took to answer. When the token has an expiry date, Kensa warns you as it nears.
+
+## GitHub
+
+Works with github.com only.
+
+1. In GitHub, open Settings, then Developer settings, and create a token. Fine-grained and classic tokens both work.
+2. Grant read access to pull requests and repository contents. Add write access to comment, review or merge.
+3. In Kensa, choose **Add GitHub**, paste the token, and choose **Connect**.
+
+GitHub sign-in is a pasted token. There is no device flow.
+
+## Azure DevOps
+
+Works with Azure DevOps Services at `dev.azure.com`.
+
+1. In Azure DevOps, open User settings, then Personal access tokens.
+2. Create a token with these scopes.
+
+   | Scope | Access |
+   | --- | --- |
+   | Code | Read and write |
+   | Pull Request Threads | Read and write |
+   | Work Items | Read and write |
+
+3. In Kensa, choose **Add Azure DevOps**.
+4. Enter the **Organisation**: the name in `dev.azure.com/your-organisation`. Pasting any address inside the organisation also works.
+5. Paste the token and choose **Connect**.
+
+<Callout type="warn">
+Azure DevOps Server, the self-hosted edition, is not supported.
+</Callout>
+
+## Private certificate authority
+
+Self-managed hosts often use a certificate signed by your company. Add the CA to the connection and Kensa trusts it for that host.
+
+1. Export your CA certificate as a PEM file.
+2. In the GitLab form, choose **Browse…** next to **CA bundle (optional)** and pick the file.
+3. Choose **Connect**.
+
+Kensa never turns certificate checks off. There is no skip-verify option. Errors you may see: `Cannot read the CA file` and `The CA file is not a PEM bundle.` See [Troubleshooting](/docs/troubleshooting).
+
+## Multiple instances
+
+You can connect any number of instances, for example two GitLab servers and an Azure DevOps organisation. The inbox lists requests from all of them.
+
+To look at one account only, use the focus switch. It reads **All accounts** by default. Focusing one account leaves the others out of your lists and counts. They stay connected and keep syncing.
+
+Each instance has two check intervals under **Check for changes**: **Window open (seconds)** and **In the background (seconds)**.
+
+## Replace a token
+
+1. Open **Settings**, then **Accounts & hosts**.
+2. On the instance, choose **Replace token**.
+3. Paste the new token and choose **Save token**.
+
+Kensa checks the new token before it replaces the old one. Use **Check again** to re-test a connection.
+
+## Remove a connection
+
+1. Open **Settings**, then **Accounts & hosts**.
+2. On the instance, choose **Remove**, then confirm.
+
+Kensa deletes the token for that host from the keychain, and the data it cached for that host.
+
+## Next steps
+
+- [Read the inbox](/docs/inbox)
+- [Fix a connection error](/docs/troubleshooting)

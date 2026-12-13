@@ -1,0 +1,213 @@
+---
+title: .kensa.yml reference
+description: The file format for sharing Kensa flag rules and file categories. Every key, its type and default, glob syntax, and how to import and export.
+---
+
+A `.kensa.yml` file holds flag rules and file categories as plain text. You can export your rules to this file, commit it to a repository, and import it into Kensa on another computer. Changes to the file go through review like any other code.
+
+<Callout type="warn">
+Kensa imports and exports this file by hand, in Settings › Flag rules. It does not read a `.kensa.yml` from a repository by itself yet. Each person imports the file once.
+</Callout>
+
+## Quick reference
+
+```yaml title=".kensa.yml"
+flags:
+  - name: Rule name
+    severity: review        # review, block or heads-up
+    paths: ["src/**"]       # a list of globs, or use large
+    enabled: true
+categories:
+  tests: ["**/*.test.*"]    # tests, dependencies, generated, binaries
+```
+
+## File location and name
+
+| Item | Value |
+| --- | --- |
+| Name | `.kensa.yml`. Export uses this name. |
+| Location in a repository | The repository root, by convention. Kensa does not search for it. |
+| Accepted on import | Files that end in `.yml` or `.yaml`. |
+| Encoding | UTF-8 YAML. |
+
+## Top-level keys
+
+| Key | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `flags` | list of rules | No | No rules | The flag rules in the file. |
+| `categories` | map | No | No change | File categories whose patterns replace the ones in Kensa. |
+
+The file must be a YAML mapping. An empty file, or a file that holds only text, fails with "The file is empty."
+
+Kensa ignores any other key. A top-level `version` key does no harm, and it does nothing.
+
+## Keys of a rule
+
+Each item in `flags` is a rule.
+
+| Key | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `name` | string | Yes | None | The name on the flag. Kensa trims spaces. A blank name is an error. |
+| `severity` | `review`, `block` or `heads-up` | No | `review` | The severity of the flag. |
+| `paths` | list of strings | One of `paths` or `large` | None | Globs. The rule matches a file when any glob matches its path. |
+| `large` | number | One of `paths` or `large` | None | The line limit. The rule matches when a review request changes more lines than this. |
+| `enabled` | boolean | No | `true` | Set `false` to add the rule in the off position. |
+
+Rules for each key:
+
+- `severity` values map to the labels **Review closely** (`review`), **Blocks merge** (`block`) and **Heads-up** (`heads-up`). See [How flags work](/docs/flags#severity-levels).
+- Give `paths` a list. A single string such as `paths: "src/**"` is not read as a list.
+- Give a rule either `paths` or `large`. If a rule has both, Kensa makes a File paths rule and ignores `large`.
+- A rule with only `large` becomes a Large change rule. It counts the lines of files that are not tests, dependencies or generated files. Use a whole number of at least 1.
+- Only the exact value `false` turns a rule off. Any other value, or no `enabled` key, leaves it on.
+- Items in `paths` that are not strings are dropped.
+
+## Keys of categories
+
+`categories` is a map. Each key is the name of a category, and each value is a list of globs.
+
+| Key | Type | Default in Kensa | Description |
+| --- | --- | --- | --- |
+| `tests` | list of globs | `**/*.test.*`, `**/*.spec.*`, `tests/**`, `**/__tests__/**` | Test files. |
+| `dependencies` | list of globs | `pnpm-lock.yaml`, `package-lock.json`, `yarn.lock`, `go.sum`, `Cargo.lock`, `poetry.lock`, `Gemfile.lock` | Dependency lockfiles. |
+| `generated` | list of globs | `*.generated.*`, `*.pb.go`, `*.min.js`, `*.gen.ts` | Generated files. |
+| `binaries` | list of globs | `*.png`, `*.jpg`, `*.gif`, `*.pdf`, `*.woff2` | Binary files. |
+
+Any other category name is an error: `Unknown category "name". Use tests, dependencies, generated, binaries.`
+
+On import, a category in the file replaces the patterns of that category in Kensa. A category that the file does not list stays as it is. An empty list gives that category no patterns.
+
+A file belongs to the first category whose patterns match, in the order of the table. The Large change rule does not count tests, dependencies or generated files.
+
+## Glob syntax
+
+Kensa matches each glob against the path of the changed file, with forward slashes on every platform.
+
+| Pattern | Matches | Example |
+| --- | --- | --- |
+| `*` | Any characters inside one folder | `src/*.ts` matches `src/a.ts`, not `src/lib/a.ts` |
+| `**` | Any number of folders | `src/**/session.ts` matches `src/session.ts` and `src/a/b/session.ts` |
+| `?` | One character, not a slash | `v?.sql` matches `v1.sql` |
+| Text without a slash | The name in any folder | `*.lock` matches `a.lock` and `x/y/a.lock` |
+| Text with a slash | A path from the repository root | `src/auth/**` matches `src/auth/login.ts` |
+
+- Matching is case sensitive.
+- `**/` at the start of a pattern also matches the root. `**/auth/**` matches `auth/x.ts` and `src/auth/x.ts`.
+- Kensa trims spaces around a pattern and ignores empty patterns.
+- Every other character matches itself. This includes `{`, `}`, `[` and `]`.
+
+<Callout type="warn">
+Brace lists such as `*.{yml,yaml}` and character classes such as `file[12].txt` do not work. Write one pattern for each option, for example `*.yml` and `*.yaml`.
+</Callout>
+
+## Matching rules
+
+- Kensa checks rules from the top of the list. A file can match more than one rule, and it then shows one flag for each.
+- A rule that is off never matches.
+- Rules from an import are added to the end of your list.
+- Invalid files change nothing. Kensa checks the whole file before it adds any rule.
+
+## Complete example
+
+This file has four rules and two category overrides.
+
+```yaml title=".kensa.yml"
+flags:
+  - name: Auth and sessions
+    severity: review
+    paths:
+      - "src/auth/**"
+      - "**/session*"
+
+  - name: Database migrations
+    severity: review
+    paths:
+      - "**/migrations/**"
+
+  - name: Production config
+    severity: block
+    paths:
+      - "deploy/prod/**"
+      - ".github/workflows/release.yml"
+
+  - name: Large change
+    severity: heads-up
+    large: 400
+
+categories:
+  generated:
+    - "*.generated.*"
+    - "src/gen/**"
+    - "*.pb.go"
+  tests:
+    - "**/*.test.*"
+    - "**/*.spec.*"
+    - "tests/**"
+```
+
+## Import a file
+
+1. Open Settings › Flag rules.
+2. Click **Import .kensa.yml**.
+3. Choose a `.yml` or `.yaml` file.
+
+The rules from the file appear at the end of the list. Kensa does not replace your rules, and it does not remove duplicates. If you import the same file twice, every rule appears twice.
+
+If the file has a mistake, Kensa shows "Could not read that file" and a message that says where, for example `flags[2] needs a name.` Fix the file and import it again.
+
+| Message | Cause |
+| --- | --- |
+| The file is empty. | The file has no mapping at the top. |
+| "flags" must be a list. | `flags` is not a list. |
+| flags[N] must be a mapping. | Item N of the list is not a mapping. |
+| flags[N] needs a name. | The name is missing or blank. |
+| flags[N] severity must be one of review, block, heads-up. | The severity has another value. |
+| flags[N] needs "paths" or "large". | The rule has no usable `paths` and no number in `large`. |
+| "categories" must be a mapping. | `categories` is not a map. |
+| Unknown category "name". Use tests, dependencies, generated, binaries. | A category has another name. |
+
+Kensa also reports a YAML syntax error with the message from the YAML reader.
+
+## Export your rules
+
+1. Open Settings › Flag rules.
+2. Click **Export**.
+
+Kensa saves a file named `.kensa.yml`. It holds every rule in your list, including rules that are off, and all four file categories.
+
+The export writes `name` and `severity` for each rule, then either `paths` or `large`. It writes `enabled: false` only for rules that are off.
+
+## Team workflow
+
+A shared file keeps everyone on the same rules.
+
+1. One person sets up the rules in Settings › Flag rules and clicks **Export**.
+2. They commit `.kensa.yml` to the repository root and open a merge request.
+3. The team reviews the change to the rules like any other change.
+4. Each person imports the file from their checkout with **Import .kensa.yml**.
+5. To update the rules, change the file in the repository. Then, in Kensa, delete the old copies of the rules and import the file again.
+
+Step 5 needs the deletion because import adds rules and does not replace them. Open each old rule and click **Delete rule**.
+
+## Differences from other documents
+
+Some design notes and drafts show other keys for this file. Kensa does not read them.
+
+| You may see | What Kensa does |
+| --- | --- |
+| `level` with `review-closely`, `heads-up` or `blocks-merge` | Ignores it. Use `severity` with `review`, `heads-up` or `block`. A rule with an unknown key and no `severity` gets `review`. |
+| `changed` and `unchanged` | Ignores them. A rule cannot depend on which other files changed. |
+| `owners` and `reason` | Ignores them. |
+| `type`, `match` and `files` | Ignores them. |
+| `{a,b}` and `[abc]` in globs | Reads the characters as plain text. |
+| A `.kensa.yml` that Kensa reads from the repository | Not available yet. Import the file by hand. |
+
+<Callout type="warn">
+Kensa ignores unknown keys without a warning. A rule that uses `level: blocks-merge` imports as a `review` rule. After you import, check the severity of each rule in Settings › Flag rules.
+</Callout>
+
+## Next steps
+
+- [How flags work](/docs/flags): learn what a flag does and where it shows.
+- [Starter rules](/docs/starter-rules): see the rules that ship with Kensa.
+- [Settings](/docs/settings): change how each file category is shown in a review.

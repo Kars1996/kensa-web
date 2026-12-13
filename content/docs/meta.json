@@ -1,0 +1,32 @@
+{
+  "title": "Kensa",
+  "pages": [
+    "index",
+    "---Getting started---",
+    "getting-started",
+    "first-review",
+    "connect-a-host",
+    "---Reviewing---",
+    "inbox",
+    "reviewing",
+    "re-reviewing",
+    "submitting-a-review",
+    "local-repositories",
+    "work-items",
+    "---Flags---",
+    "flags",
+    "starter-rules",
+    "kensa-yml-reference",
+    "---Settings---",
+    "settings",
+    "editors",
+    "notifications",
+    "shortcuts",
+    "privacy-and-security",
+    "---Help---",
+    "unsigned-builds",
+    "troubleshooting",
+    "known-limitations",
+    "architecture"
+  ]
+}

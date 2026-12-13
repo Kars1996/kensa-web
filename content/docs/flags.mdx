@@ -1,0 +1,92 @@
+---
+title: How flags work
+description: A flag marks files or changes that need a careful read. Each flag comes from a rule you can read and names the rule that matched.
+---
+
+A flag marks a change that needs extra care, such as a database migration or an edit to a CI pipeline. Every flag comes from a rule with a name, and the flag shows that name. Kensa does not guess, and a language model never decides what gets flagged.
+
+This page explains the concepts. For the built-in rules, see [Starter rules](/docs/starter-rules). For the file format, see [.kensa.yml reference](/docs/kensa-yml-reference).
+
+## What a rule is
+
+A rule has these parts:
+
+| Part | Meaning |
+| --- | --- |
+| Name | What the rule protects. The flag shows this name, so choose one that explains itself. |
+| Matches | The kind of rule: **File paths** or **Large change**. |
+| Severity | One of **Review closely**, **Blocks merge** or **Heads-up**. |
+| Patterns or changed lines | The globs for a path rule, or the line limit for a large-change rule. |
+| On or off | A rule that is off never matches. |
+
+Rules live in Settings › Flag rules. Kensa saves them on your computer. Settings › Flag rules lists each rule with its hits: the number of review requests it matched in the last 30 days.
+
+## Kinds of rule
+
+| Kind | A flag appears when |
+| --- | --- |
+| File paths | A changed file matches any of the rule's patterns. |
+| Large change | The review request changes more lines than the limit. The default limit is 400. |
+
+The large-change count adds the added and removed lines of every file that is not a test, a dependency lockfile or a generated file. See [Settings](/docs/settings#file-categories) for how Kensa sorts files into those categories.
+
+## How matching works
+
+Kensa checks each rule against the files in the review request's diff, using the new path of each file.
+
+- A path rule matches when any one of its patterns matches the file path.
+- A pattern with no slash matches in any folder. `*.lock` matches `yarn.lock` and `apps/web/yarn.lock`.
+- A pattern with a slash matches from the repository root. `src/auth/**` matches `src/auth/login.ts`, but not `app/src/auth/login.ts`.
+- `**` crosses folders. `*` stays inside one folder. `?` matches one character.
+- Matching is case sensitive.
+- One file can match more than one rule. The file then shows one flag for each rule.
+
+The same input always gives the same flags. See [Glob syntax](/docs/kensa-yml-reference#glob-syntax) for the full pattern list.
+
+<Callout type="warn">
+Patterns support only `*`, `**` and `?`. Brace lists such as `*.{yml,yaml}` and character classes such as `file[12].txt` are not expanded. Kensa reads those characters as plain text. Write one pattern for each option instead.
+</Callout>
+
+## Severity levels
+
+Each rule picks one severity. The severity sets the label and colour of the flag.
+
+| Severity | Label on the flag | Use it for |
+| --- | --- | --- |
+| Review closely | review closely | Files that need a careful read, such as authentication code. |
+| Blocks merge | blocking | Changes you treat as unsafe to merge without a second look. |
+| Heads-up | heads-up | Changes that are worth a glance. |
+
+<Callout type="warn">
+Blocks merge is a label. It does not stop a merge in Kensa, and it never changes merge rules on GitLab, GitHub or Azure DevOps. Treat the level as a signal to people, not as a gate.
+</Callout>
+
+## Where flags show
+
+- **Review overview.** A "Flagged for review" panel lists each rule that matched, for example "3 rules matched", with the files and the severity of each.
+- **Changes tab.** Each flagged file carries a badge with the name of the rule. The file also has a banner that says what matched, such as "matches `**/migrations/**`" or "more than 400 lines changed". The file filter has a **Flagged** option.
+- **File order.** With Settings › Diff and review › Flagged files first on, flagged files come before the rest. It is on by default.
+- **Inbox table.** The Flags column shows how many files tripped a rule, for example "2 flagged", or "None". A dash means Kensa has not read the diff yet.
+- **Sidebar.** The **Flagged for me** entry lists the review requests that matched a rule. Kensa checks the 20 requests that have waited longest in Needs your review, and reads each diff once per commit.
+
+With every rule off, Kensa fetches nothing for flags.
+
+## Flags are rules, not AI
+
+A flag always names the rule behind it. The optional AI features can summarise a change or draft a review, but they do not create flags. If a file is flagged, a rule you can open and edit matched it. See [Privacy and security](/docs/privacy-and-security#ai-features) for what AI features send.
+
+## Where rules come from
+
+| Source | Status |
+| --- | --- |
+| Starter rules | Shipped with Kensa. Five rules, all on by default. |
+| Your rules | Created in Settings › Flag rules, or imported from a `.kensa.yml` file. |
+| A `.kensa.yml` in a repository | Kensa does not read this file from a repository yet. You import it by hand. |
+
+Because rules travel as a file, a team can keep one `.kensa.yml` in the repository and review changes to it like code. Each person imports it into Kensa. See [Share rules with your team](/docs/kensa-yml-reference#team-workflow).
+
+## Next steps
+
+- [Starter rules](/docs/starter-rules): see what is on by default.
+- [.kensa.yml reference](/docs/kensa-yml-reference): write and share your own rules.
+- [Settings](/docs/settings): change how flagged files are ordered and grouped.

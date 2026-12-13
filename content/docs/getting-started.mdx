@@ -1,0 +1,60 @@
+---
+title: Install Kensa and complete first launch
+description: Install Kensa on Windows or macOS, check the requirements, and finish the five-step first-run setup.
+---
+
+By the end of this page, Kensa is installed and has connected to a host.
+
+## Requirements
+
+| Item | Requirement |
+| --- | --- |
+| Operating system | Windows 10 or 11 (x64), or macOS (Apple silicon or Intel) |
+| Git | `git` on your `PATH`. Needed for local repositories only. |
+| Access | A personal access token for each host you want to connect |
+
+Kensa uses your own `git`, so your Git config, credentials, hooks and signing apply.
+
+## Install
+
+Download the installer from the [releases page](https://github.com/Kars1996/kensa/releases).
+
+### Windows
+
+1. Download `Kensa_<version>_x64-setup.exe`. Use the `.msi` for managed installs.
+2. Run the installer. It installs per user and needs no administrator rights.
+3. If Git is missing, the installer offers to open the Git download page. You can finish installing Kensa first and add Git later.
+4. Choose whether Kensa starts when you sign in.
+
+### macOS
+
+1. Download `Kensa_<version>_universal.dmg`.
+2. Drag Kensa into Applications.
+3. Right-click Kensa and choose **Open**.
+
+<Callout type="warn">
+The Windows installer has no code-signing certificate and the macOS build is not notarised. Windows may warn about an unknown publisher. macOS blocks the first normal launch. See [Open unsigned builds](/docs/unsigned-builds).
+</Callout>
+
+## First launch
+
+Kensa opens a short intro. Choose **Get started**, or **Skip intro**. Setup has five steps. You can change every choice later in Settings.
+
+| Step | Screen | What to do |
+| --- | --- | --- |
+| 1 of 5 | **Connect a host** | Pick GitLab, GitHub or Azure DevOps and paste a token. See [Connect a host](/docs/connect-a-host). |
+| 2 of 5 | **Find your local clones** | Choose **Add folder** for the folders where you keep code. Kensa matches each clone to its project. Choose **Skip** to do this later. |
+| 3 of 5 | **Make it yours** | Pick a theme, a diff layout, and the editor Kensa opens files in. |
+| 4 of 5 | **Alerts and AI** | Choose which events notify you. AI is off until you turn it on. |
+| 5 of 5 | **Choose what gets flagged** | Turn off any flag rule you do not want. See [Flags](/docs/flags). |
+
+The last screen reads **You're all set**. Choose **Open my inbox**. Your review requests load within a minute.
+
+## Updates
+
+Kensa checks for updates shortly after it starts and every six hours. It always asks before it installs. Choose **Install and restart**, **Later** or **Skip this version**. You can turn automatic checks off under Settings, General.
+
+## Next steps
+
+- [Do your first review](/docs/first-review)
+- [Connect more hosts](/docs/connect-a-host)

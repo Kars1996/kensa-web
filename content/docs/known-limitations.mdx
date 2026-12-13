@@ -1,0 +1,81 @@
+---
+title: Known limitations
+description: What Kensa does not do yet, which hosts and platforms it supports, and where its behaviour differs from what you might expect.
+---
+
+Kensa is early software that is in daily use on GitLab. This page lists what is missing or thin, so you can decide what fits your work. The list comes from the project README and from checking the app.
+
+## What Kensa is for
+
+| In scope | Out of scope |
+| --- | --- |
+| Reviewing merge requests and pull requests | Managing CI pipelines |
+| Reviewing your own unpushed commits | A hosted team dashboard, team accounts or shared cloud settings |
+| Reading and working through Azure DevOps work items | CI configuration, wikis and board setup |
+| Flags from rules you write | A web app or a mobile app |
+| Running on your machine with your own tokens | A Kensa account or server |
+
+## Hosts
+
+| Host | Supported | Notes |
+| --- | --- | --- |
+| GitLab, self-managed | Yes | The most complete support. Internal certificates work with a CA file. |
+| GitLab.com | Yes | |
+| GitHub.com | Yes | The inbox, review pages, comments, reviews and merging. Thinner elsewhere. |
+| Azure DevOps Services (`dev.azure.com`) | Yes | New. Not yet run against a live organisation, so expect rough edges. |
+| Azure DevOps Server (self-hosted) | No | |
+| GitHub Enterprise Server, Bitbucket, Gitea | No | |
+
+Please report rough edges on Azure DevOps.
+
+## Platforms
+
+- Kensa runs on Windows and macOS. It has no Linux build.
+- The Windows installer and the macOS app are unsigned. See [Opening unsigned builds](/docs/unsigned-builds).
+- **Start when I sign in** works on Windows only.
+- Light mode has had less testing than dark mode.
+- Local repositories need `git` on your PATH.
+
+## GitHub
+
+- Kensa has no draft comments on GitHub. A comment goes out when you post it.
+- Kensa does not resolve threads or show CI status on GitHub, according to the project README.
+- Sign-in is a pasted personal access token. There is no device flow.
+
+## Azure DevOps
+
+- There are no draft comments and no suggestions. A comment goes out as soon as you post it.
+- There is no rebase button. Azure rebases only while it completes a pull request. Pick a rebase merge instead.
+- Kensa counts comments on Azure pull requests for a few pull requests on each check. On a busy inbox, a new comment can take a few checks to notify.
+- A pull request has no assignee.
+
+## Flags and `.kensa.yml`
+
+- Kensa does not read a `.kensa.yml` from a repository. You import and export the file by hand. See [.kensa.yml reference](/docs/kensa-yml-reference).
+- The file supports `name`, `severity`, `paths`, `large` and `enabled`, and file categories. It has no `owners`, `changed` or `unchanged` keys.
+- Glob patterns support `*`, `**` and `?`. They do not support `{a,b}` or `[abc]`.
+- **Blocks merge** is a label and a colour. It does not stop a merge.
+- Importing adds rules to your list. It does not replace them.
+- Kensa checks the 20 requests that have waited longest in Needs your review for the **Flagged for me** list.
+
+## Notifications
+
+- Pop-ups cover review requests, re-reviews, mentions and new comments. Approvals, changes requested, pipeline results and merges play a sound, and they have no pop-up. See [Notifications](/docs/notifications).
+- Notifications arrive only while Kensa is running. Turn on **Keep running in the tray when I close the window** to keep it running.
+- Kensa learns about events when it checks your hosts, so a notification can arrive up to a few minutes late.
+
+## Merge conflicts
+
+Kensa has a Conflicts tab for requests that cannot be merged. It works in a throwaway copy of your local clone, so it needs a clone of the project on your computer. Without one, Kensa offers to clone the repository or to locate an existing clone, or you can resolve the conflict on the host's website.
+
+The project README still says that Kensa has no conflict resolution in the app. The app has the tab now.
+
+## Other
+
+- Kensa has no license file yet. Nobody else may use or change the code until one is added.
+- The dev toolbar exists in debug builds only.
+
+## Next steps
+
+- [Troubleshooting](/docs/troubleshooting): fix a problem you hit.
+- [Getting started](/docs/getting-started): set up Kensa.
