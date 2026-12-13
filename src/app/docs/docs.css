@@ -1,0 +1,473 @@
+/* Docs chrome. Styles fumadocs output to match the Kensa docs design board. */
+
+#nd-docs-layout {
+  --fd-layout-width: 1320px;
+  --fd-banner-height: 64px;
+  background: #0a0a0a;
+}
+
+@media (min-width: 768px) {
+  #nd-docs-layout {
+    --fd-sidebar-width: 236px !important;
+  }
+}
+
+@media (min-width: 1280px) {
+  #nd-docs-layout {
+    --fd-toc-width: 200px !important;
+  }
+}
+
+/* Sidebar */
+#nd-sidebar {
+  background: transparent;
+  border: 0;
+}
+
+/* The shared site header holds the logo and search. */
+#nd-sidebar > :first-child {
+  display: none;
+}
+
+#nd-sidebar a[data-active],
+#nd-sidebar-mobile a[data-active] {
+  gap: 10px;
+  padding: 7px 10px;
+  padding-inline-start: 10px !important;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #a8a6a0;
+}
+
+#nd-sidebar a[data-active] svg,
+#nd-sidebar-mobile a[data-active] svg {
+  width: 14px;
+  height: 14px;
+  color: #6f6d68;
+}
+
+#nd-sidebar a[data-active]:hover,
+#nd-sidebar-mobile a[data-active]:hover {
+  background: rgb(255 255 255 / 0.04);
+  color: #f2f1ee;
+}
+
+#nd-sidebar a[data-active='true'],
+#nd-sidebar-mobile a[data-active='true'] {
+  background: rgb(255 255 255 / 0.06);
+  color: #f2f1ee;
+  font-weight: 500;
+}
+
+#nd-sidebar a[data-active='true'] svg,
+#nd-sidebar-mobile a[data-active='true'] svg {
+  color: #d6a6f5;
+}
+
+#nd-sidebar a[data-active='true']::before,
+#nd-sidebar-mobile a[data-active='true']::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  border-radius: 1px;
+  background: linear-gradient(90deg, #b16cea, #ff5e69 60%, #ffa84b);
+}
+
+#nd-sidebar p,
+#nd-sidebar-mobile p {
+  margin-top: 26px;
+  padding: 0 10px 8px !important;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #85837d;
+}
+
+#nd-sidebar p:first-child,
+#nd-sidebar-mobile p:first-child {
+  margin-top: 0;
+}
+
+/* Mobile drawer */
+#nd-sidebar-mobile {
+  width: min(86vw, 340px);
+  border: 0;
+  background: #0b0b0a;
+  box-shadow: -1px 0 0 rgb(255 255 255 / 0.08), -24px 0 48px -12px rgb(0 0 0 / 0.6);
+  font-size: 14px;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+#nd-sidebar-mobile > :first-child {
+  padding: 0 12px 0 20px;
+  height: 56px;
+  justify-content: center;
+  box-shadow: inset 0 -1px 0 rgb(255 255 255 / 0.06);
+}
+
+#nd-sidebar-mobile > :first-child > div {
+  align-items: center;
+}
+
+#nd-sidebar-mobile > :first-child > div::before {
+  content: 'Documentation';
+  order: -1;
+  margin-right: auto;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #85837d;
+}
+
+#nd-sidebar-mobile > :first-child > div > div:first-child {
+  display: none;
+}
+
+#nd-sidebar-mobile > :first-child button {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 0.06);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  color: #f2f1ee;
+}
+
+#nd-sidebar-mobile [data-radix-scroll-area-viewport] {
+  padding: 16px 12px;
+}
+
+/* Page */
+#nd-page {
+  max-width: 760px;
+  padding-bottom: 80px;
+}
+
+#nd-page > div:first-child {
+  font-size: 13.5px;
+  color: #85837d;
+}
+
+#nd-page h1 {
+  margin: 10px 0 0;
+  font-size: clamp(34px, 4vw, 48px);
+  line-height: 1.08;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  color: #f2f1ee;
+}
+
+#nd-page > p:first-of-type {
+  margin: 0 0 8px;
+  font-size: 18px;
+  line-height: 1.6;
+  color: #a8a6a0;
+}
+
+#nd-page .prose h2 {
+  margin: 48px 0 14px;
+  font-size: 26px;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #f2f1ee;
+}
+
+#nd-page .prose h3 {
+  margin: 32px 0 10px;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: #f2f1ee;
+}
+
+#nd-page .prose p,
+#nd-page .prose li {
+  font-size: 16px;
+  line-height: 1.7;
+  color: #c9c7c1;
+}
+
+#nd-page .prose li::marker {
+  color: #5f5e59;
+}
+
+#nd-page .prose a:not([data-card]) {
+  color: #6ea8f7;
+  font-weight: 400;
+  text-decoration: none;
+}
+
+#nd-page .prose a:not([data-card]):hover {
+  color: #9cc3fa;
+}
+
+#nd-page .prose h2 a,
+#nd-page .prose h3 a {
+  color: inherit;
+}
+
+#nd-page .prose :not(pre) > code {
+  padding: 1px 6px;
+  border: 0;
+  border-radius: 6px;
+  background: rgb(255 255 255 / 0.07);
+  font-size: 0.9em;
+  color: #e4e2dc;
+}
+
+/* Code blocks */
+#nd-page figure.shiki {
+  margin: 16px 0;
+  border: 0;
+  border-radius: 14px;
+  background: #0e0e0d;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08);
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+#nd-page figure.shiki > div:first-child:has(figcaption) {
+  height: 40px;
+  padding: 0 16px;
+  border-bottom: 0;
+  box-shadow: inset 0 -1px 0 rgb(255 255 255 / 0.06);
+  font-size: 12px;
+  color: #85837d;
+}
+
+#nd-page figure.shiki pre,
+#nd-page figure.shiki code {
+  font-size: 13px;
+  line-height: 1.75;
+  color: #d9d7d1;
+}
+
+#nd-page figure.shiki code {
+  padding: 0;
+  background: none;
+}
+
+#nd-page figure.shiki button {
+  height: 26px;
+  border-radius: 7px;
+  background: rgb(255 255 255 / 0.06);
+  color: #a8a6a0;
+}
+
+/* Tables */
+#nd-page .prose table {
+  width: 100%;
+  margin: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: clip;
+  border-radius: 14px;
+  background: #0e0e0d;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08);
+  font-size: 14px;
+}
+
+#nd-page .prose th,
+#nd-page .prose td {
+  padding: 14px 18px;
+  text-align: left;
+  vertical-align: top;
+  border: 0;
+  border-bottom: 1px solid rgb(255 255 255 / 0.07);
+  line-height: 1.55;
+  color: #a8a6a0;
+}
+
+#nd-page .prose thead th {
+  background: #141413;
+  font-weight: 500;
+  color: #a8a6a0;
+}
+
+#nd-page .prose tbody tr:last-child td,
+#nd-page .prose tbody tr:last-child th {
+  border-bottom: 0;
+}
+
+#nd-page .prose td:first-child code {
+  background: none;
+  padding: 0;
+  font-size: 13px;
+  color: #d6a6f5;
+}
+
+#nd-page .prose td code {
+  font-size: 12.5px;
+}
+
+/* On this page */
+#nd-toc {
+  padding-top: 56px;
+  padding-inline-end: 0;
+}
+
+#nd-toc h3 {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #85837d;
+}
+
+#nd-toc h3 svg {
+  display: none;
+}
+
+/* Hide the fumadocs track and per-item lines. The link border is the one line. */
+#nd-toc .relative.flex-col > div.absolute,
+#nd-toc a > svg {
+  display: none;
+}
+
+#nd-toc a {
+  padding-inline-start: 12px !important;
+  font-size: 13.5px;
+  color: #a8a6a0;
+  box-shadow: inset 2px 0 0 rgb(255 255 255 / 0.08);
+}
+
+#nd-toc a[data-active='true'] {
+  color: #f2f1ee;
+  box-shadow: inset 2px 0 0 #d6a6f5;
+}
+
+/* Fumadocs marks every visible heading active. Keep only the first marker. */
+#nd-toc a[data-active='true'] ~ a[data-active='true'] {
+  color: #a8a6a0;
+  box-shadow: inset 2px 0 0 rgb(255 255 255 / 0.08);
+}
+
+#nd-toc a[href^='http'] {
+  box-shadow: none;
+  padding-inline-start: 0 !important;
+}
+
+/* Previous and next */
+#nd-page > div.\@container {
+  margin-top: 40px;
+  gap: 12px;
+}
+
+#nd-page > div.\@container > a {
+  gap: 4px;
+  padding: 18px 20px;
+  border: 0;
+  border-radius: 14px;
+  background: #111110;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08);
+  color: #f2f1ee;
+}
+
+#nd-page > div.\@container > a:hover {
+  background: #161615;
+}
+
+#nd-page > div.\@container > a > div {
+  font-weight: 500;
+}
+
+#nd-page > div.\@container > a > p {
+  font-size: 13px;
+  color: #85837d;
+}
+
+/* Mobile: the docs bar replaces the shared site header. */
+@media (max-width: 767px) {
+  #nd-docs-layout {
+    --fd-banner-height: 0px;
+    --fd-header-height: 56px;
+  }
+}
+
+@media (max-width: 767px) {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  #nd-page {
+    padding-inline: 20px !important;
+    padding-top: 24px !important;
+    padding-bottom: 64px;
+  }
+
+  #nd-page h1 {
+    font-size: 32px;
+  }
+
+  #nd-page > p:first-of-type {
+    font-size: 16px;
+  }
+
+  #nd-page .prose h2 {
+    margin-top: 40px;
+    font-size: 22px;
+  }
+
+  #nd-page .prose h3 {
+    font-size: 17px;
+  }
+
+  #nd-page .prose p,
+  #nd-page .prose li {
+    font-size: 15.5px;
+  }
+
+  #nd-page .prose pre {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  #nd-page .prose table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  #nd-page .prose th,
+  #nd-page .prose td {
+    padding: 12px 14px;
+  }
+
+  #nd-page .prose td {
+    white-space: normal;
+    min-width: 140px;
+  }
+}
+
+/* On this page bar and list below the xl breakpoint */
+[data-toc-popover] > header {
+  background: rgb(10 10 10 / 0.85);
+  box-shadow: inset 0 -1px 0 rgb(255 255 255 / 0.06);
+  border: 0;
+}
+
+[data-toc-popover-trigger] {
+  padding-inline: 20px !important;
+  font-size: 13.5px;
+  color: #a8a6a0;
+}
+
+[data-toc-popover-trigger] svg[role='progressbar'] {
+  display: none;
+}
+
+[data-toc-popover-content] a {
+  padding-block: 8px;
+  font-size: 14px;
+  color: #a8a6a0;
+}
+
+[data-toc-popover-content] a[data-active='true'] {
+  color: #f2f1ee;
+}
