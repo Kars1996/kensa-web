@@ -3,8 +3,7 @@ import { FaApple, FaArrowRight, FaRss, FaWindows } from 'react-icons/fa';
 
 import { AsciiField } from '@/components/global/ascii-field';
 import { constructMetadata } from '@/lib/custom/meta';
-
-import { downloadFiles, releaseDate, website } from '@/constants';
+import { downloadUrl, getLatestRelease, isPreview } from '@/lib/releases';
 
 import { ActionLink } from '../_components/action-link';
 import { PageContainer } from '../_components/page-container';
@@ -17,12 +16,14 @@ import { MacWindowMock, WindowsWindowMock } from './_components/window-mocks';
 
 export const metadata = constructMetadata({
   title: 'Download',
-  description: `Download Kensa ${website.version} for macOS and Windows. Builds are unsigned previews, and this page shows how to open them.`
+  description: 'Download Kensa for macOS and Windows. Builds are unsigned, and this page shows how to open them.'
 });
 
 const TEXT_LINK = 'text-muted-foreground hover:text-foreground text-sm underline decoration-white/25 underline-offset-4';
 
-export default function DownloadPage() {
+export default async function DownloadPage() {
+  const release = await getLatestRelease();
+
   return (
     <PageShell>
       <section className='relative overflow-hidden'>
@@ -52,12 +53,16 @@ export default function DownloadPage() {
             </h1>
             <p className='text-muted-foreground flex flex-wrap justify-center gap-x-3.5 gap-y-1.5 text-[15px]'>
               <span>
-                Version <span className='text-foreground font-mono'>{website.version}</span>
+                Version <span className='text-foreground font-mono'>{release.version}</span>
               </span>
+              {isPreview(release.version) ? (
+                <>
+                  <span className='text-[#5E5D58]'>·</span>
+                  <span>Preview</span>
+                </>
+              ) : null}
               <span className='text-[#5E5D58]'>·</span>
-              <span>Preview</span>
-              <span className='text-[#5E5D58]'>·</span>
-              <span>Released {releaseDate}</span>
+              <span>Released {release.publishedOn}</span>
               <span className='text-[#5E5D58]'>·</span>
               <Link href='/changelog' className='text-foreground hover:underline'>
                 What&apos;s new
@@ -77,10 +82,10 @@ export default function DownloadPage() {
             actions={
               <>
                 <ActionLink
-                  href={website.releasesUrl}
+                  href={downloadUrl(release, '.dmg')}
                   variant='primary'
                   icon={<FaApple className='size-5' />}
-                  subline={downloadFiles[0].name}
+                  subline={`Universal · .dmg · ${release.version}`}
                 >
                   Download for macOS
                 </ActionLink>
@@ -99,10 +104,10 @@ export default function DownloadPage() {
             actions={
               <>
                 <ActionLink
-                  href={website.releasesUrl}
+                  href={downloadUrl(release, '-setup.exe')}
                   variant='solid'
                   icon={<FaWindows className='size-5' />}
-                  subline={downloadFiles[2].name}
+                  subline={`x64 installer · .exe · ${release.version}`}
                 >
                   Download for Windows
                 </ActionLink>
@@ -128,7 +133,7 @@ export default function DownloadPage() {
           <SectionIntro eyebrow='All files' title='Every file in this release'>
             Check a download against its SHA-256 before you open it, especially if it came from a mirror.
           </SectionIntro>
-          <FilesTable />
+          <FilesTable files={release.files} />
         </div>
       </PageContainer>
       <PageContainer>
@@ -137,7 +142,7 @@ export default function DownloadPage() {
             <div className='flex flex-[1_1_320px] flex-col gap-1.5'>
               <span className='text-[17px] font-semibold'>Older versions</span>
               <span className='text-muted-foreground text-[15px]'>
-                This is the first preview. Earlier builds will be listed here as new ones ship.
+                Every earlier build and its notes are in the changelog.
               </span>
             </div>
             <ActionLink href='/changelog' variant='solid' size='md' icon={<FaRss className='size-3.5' />}>

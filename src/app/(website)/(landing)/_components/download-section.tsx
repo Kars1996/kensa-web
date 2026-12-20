@@ -3,12 +3,13 @@ import Link from 'next/link';
 import { FaArrowRight } from 'react-icons/fa';
 
 import { AsciiField } from '@/components/global/ascii-field';
-
-import { website } from '@/constants';
+import { getLatestRelease, isPreview } from '@/lib/releases';
 
 import { DownloadButtons } from './download-buttons';
 
-export function DownloadSection() {
+export async function DownloadSection() {
+  const release = await getLatestRelease();
+
   return (
     <section id='download' className='@container relative overflow-hidden'>
       <div
@@ -44,7 +45,8 @@ export function DownloadSection() {
           <FaArrowRight className='size-3.5' aria-hidden='true' />
         </Link>
         <span className='text-subtle text-[13px]'>
-          {website.version} preview · builds aren&apos;t signed yet,{' '}
+          {release.version}
+          {isPreview(release.version) ? ' preview' : null} · builds aren&apos;t signed yet,{' '}
           <Link href='/download#unsigned' className='text-[#D9D7D1]'>
             here&apos;s how to open them
           </Link>
