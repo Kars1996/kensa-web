@@ -3,8 +3,8 @@ import { cn } from '@/lib/utils';
 type Props = {
   label: string;
   sublabel: string;
-  badge: string;
-  badgeClassName: string;
+  badge?: string;
+  badgeClassName?: string;
   current?: boolean;
   children: React.ReactNode;
 };
@@ -17,9 +17,11 @@ export function TimelineEntry({ label, sublabel, badge, badgeClassName, current 
           {label}
         </span>
         <span className='text-subtle text-sm'>{sublabel}</span>
-        <span className={cn('inline-flex h-6 items-center self-start rounded-[7px] px-[9px] text-[12.5px] font-medium', badgeClassName)}>
-          {badge}
-        </span>
+        {badge ? (
+          <span className={cn('inline-flex h-6 items-center self-start rounded-[7px] px-[9px] text-[12.5px] font-medium', badgeClassName)}>
+            {badge}
+          </span>
+        ) : null}
       </div>
       <div
         className={cn(
