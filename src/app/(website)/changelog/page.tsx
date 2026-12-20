@@ -1,37 +1,28 @@
 import Link from 'next/link';
 import { FaDownload, FaRss } from 'react-icons/fa';
+import { SiGithub } from 'react-icons/si';
 
 import { constructMetadata } from '@/lib/custom/meta';
+import { getReleases } from '@/lib/releases';
 
-import { knownIssues, releaseDate, releaseHighlights, roadmap, website } from '@/constants';
+import { roadmap, website } from '@/constants';
 
 import { ActionLink } from '../_components/action-link';
 import { DiffRow } from '../_components/diff-row';
-import { InlineCode } from '../_components/inline-code';
 import { PageContainer } from '../_components/page-container';
 import { PageShell } from '../_components/page-shell';
+import { ReleaseNotes } from './_components/release-notes';
 import { TimelineEntry } from './_components/timeline-entry';
 
 export const metadata = constructMetadata({
   title: 'Changelog',
-  description: `Every Kensa release, newest first. Kensa ${website.version} is the first preview.`
+  description: 'Every Kensa release, newest first.'
 });
 
-const LIST_HEADING = 'mt-8 mb-3 flex items-center gap-2.5 text-[15px] font-semibold';
+export default async function ChangelogPage() {
+  const releases = await getReleases();
+  const [latest] = releases;
 
-function renderHighlight(text: string) {
-  const [before, after] = text.split('.kensa.yml');
-  if (after === undefined) return text;
-  return (
-    <>
-      {before}
-      <InlineCode>.kensa.yml</InlineCode>
-      {after}
-    </>
-  );
-}
-
-export default function ChangelogPage() {
   return (
     <PageShell>
       <PageContainer>
@@ -49,14 +40,11 @@ export default function ChangelogPage() {
             <ActionLink href={`${website.repoUrl}/releases.atom`} variant='solid' size='md' icon={<FaRss className='size-3.5' />}>
               RSS feed
             </ActionLink>
-            <ActionLink
-              href='/download'
-              variant='primary'
-              size='md'
-              icon={<FaDownload className='size-3.5' />}
-            >
-              Download {website.version}
-            </ActionLink>
+            {latest ? (
+              <ActionLink href='/download' variant='primary' size='md' icon={<FaDownload className='size-3.5' />}>
+                Download {latest.version}
+              </ActionLink>
+            ) : null}
           </div>
         </div>
       </PageContainer>
@@ -74,49 +62,38 @@ export default function ChangelogPage() {
             ))}
           </ul>
         </TimelineEntry>
-        <TimelineEntry
-          label={website.version}
-          sublabel={releaseDate}
-          badge='Preview'
-          badgeClassName='bg-[#D6A6F5]/14 text-[#D6A6F5]'
-          current
-        >
-          <h2 className='mb-3 text-[clamp(26px,3cqw,34px)] leading-[1.15] font-semibold tracking-[-0.03em]'>
-            The first preview
-          </h2>
-          <p className='text-muted-foreground mb-7 max-w-[640px] text-[16.5px] leading-[1.65]'>
-            Kensa is ready for people to try on real merge requests. It&apos;s built first for self-managed GitLab,
-            with GitHub alongside. Everything runs on your machine.
-          </p>
-          <h3 className={LIST_HEADING}>
-            New
-            <span className='text-subtle font-mono text-xs font-normal'>{releaseHighlights.length}</span>
-          </h3>
-          <ul className='flex flex-col gap-1'>
-            {releaseHighlights.map((item) => (
-              <DiffRow key={item} tone='add'>
-                {renderHighlight(item)}
-              </DiffRow>
-            ))}
-          </ul>
-          <h3 className={LIST_HEADING}>
-            Known issues
-            <span className='text-subtle font-mono text-xs font-normal'>{knownIssues.length + 1}</span>
-          </h3>
-          <ul className='flex flex-col gap-1'>
-            <DiffRow tone='warn'>
-              Builds aren&apos;t signed or notarised yet.{' '}
-              <Link href='/download#unsigned' className='text-warning hover:underline'>
-                Here&apos;s how to open them.
+        {releases.map((release) => {
+          const current = release === latest;
+          return (
+            <TimelineEntry
+              key={release.version}
+              label={release.version}
+              sublabel={release.publishedOn}
+              badge={current ? 'Latest' : undefined}
+              badgeClassName='bg-[#D6A6F5]/14 text-[#D6A6F5]'
+              current={current}
+            >
+              <ReleaseNotes notes={release.notes} />
+              {current ? (
+                <ul className='mt-6 flex flex-col gap-1'>
+                  <DiffRow tone='warn'>
+                    Builds aren&apos;t signed or notarised yet.{' '}
+                    <Link href='/download#unsigned' className='text-warning hover:underline'>
+                      Here&apos;s how to open them.
+                    </Link>
+                  </DiffRow>
+                </ul>
+              ) : null}
+              <Link
+                href={release.url}
+                className='text-subtle hover:text-foreground mt-6 inline-flex items-center gap-2 text-sm'
+              >
+                <SiGithub className='size-3.5' aria-hidden='true' />
+                Files for {release.version}
               </Link>
-            </DiffRow>
-            {knownIssues.map((item) => (
-              <DiffRow key={item} tone='warn'>
-                {item}
-              </DiffRow>
-            ))}
-          </ul>
-        </TimelineEntry>
+            </TimelineEntry>
+          );
+        })}
       </PageContainer>
     </PageShell>
   );
