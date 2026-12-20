@@ -102,7 +102,7 @@ export function MobileMenu({ links, secondaryLinks }: Props) {
               </span>
               <KensaButton
                 variant='primary'
-                href={`mailto:?subject=${encodeURIComponent('Kensa download')}&body=${encodeURIComponent(website.releasesUrl)}`}
+                href={`mailto:?subject=${encodeURIComponent('Kensa download')}&body=${encodeURIComponent(`${website.url}/download`)}`}
                 icon={<FaEnvelope />}
                 className='w-full justify-center'
               >
