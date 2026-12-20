@@ -1,6 +1,8 @@
 import Link from 'next/link';
 
 import { FooterWordmark } from '@/components/global/footer-wordmark';
+import { getLatestRelease, isPreview } from '@/lib/releases';
+
 import { website } from '@/constants';
 
 const COLUMNS = [
@@ -29,7 +31,9 @@ const COLUMNS = [
   }
 ] as const;
 
-export function SiteFooter() {
+export async function SiteFooter() {
+  const release = await getLatestRelease();
+
   return (
     <footer className='@container relative overflow-hidden shadow-[inset_0_1px_0_rgb(255_255_255/0.06)]'>
       <div className='mx-auto max-w-[1200px] px-[clamp(20px,4cqw,48px)] pt-14 pb-10'>
@@ -76,7 +80,10 @@ export function SiteFooter() {
         <div className='text-subtle mt-12 flex flex-wrap items-center gap-x-6 gap-y-3 pt-5 text-[13px] shadow-[inset_0_1px_0_rgb(255_255_255/0.06)]'>
           <span>© {new Date().getFullYear()} Kensa</span>
           <span className='flex-1' />
-          <span className='font-mono'>{website.version} preview</span>
+          <span className='font-mono'>
+            {release.version}
+            {isPreview(release.version) ? ' preview' : null}
+          </span>
         </div>
       </div>
       <FooterWordmark />
