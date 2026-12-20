@@ -3,19 +3,24 @@
 import { FaApple, FaWindows } from 'react-icons/fa';
 
 import { KensaButton } from '@/components/global/kensa-button';
-import { website } from '@/constants';
 import { useDetectedOs } from '@/hooks/use-detected-os';
 
-export function DownloadButtons() {
+type Props = {
+  version: string;
+  macUrl: string;
+  windowsUrl: string;
+};
+
+export function OsDownloadButtons({ version, macUrl, windowsUrl }: Props) {
   const os = useDetectedOs();
 
   const mac = (
     <KensaButton
       key='mac'
       variant={os === 'windows' ? 'solid' : 'primary'}
-      href={website.releasesUrl}
+      href={macUrl}
       icon={<FaApple />}
-      subline={`Universal · .dmg · ${website.version}`}
+      subline={`Universal · .dmg · ${version}`}
     >
       {os === 'windows' ? 'macOS' : 'Download for macOS'}
     </KensaButton>
@@ -24,9 +29,9 @@ export function DownloadButtons() {
     <KensaButton
       key='windows'
       variant={os === 'windows' ? 'primary' : 'solid'}
-      href={website.releasesUrl}
+      href={windowsUrl}
       icon={<FaWindows />}
-      subline='x64 installer · .exe'
+      subline={`x64 installer · .exe · ${version}`}
     >
       {os === 'windows' ? 'Download for Windows' : 'Windows'}
     </KensaButton>
