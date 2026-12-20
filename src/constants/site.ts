@@ -8,7 +8,6 @@ export const website = {
     'Kensa is a desktop app for code review. Files that need a human go to the top, noise folds away, and your code goes nowhere but your own hosts.',
   url: APP_URL,
   accentColor: '#FF5E69',
-  version: '0.1.0',
-  repoUrl: 'https://github.com/Kars1996/kensa',
-  releasesUrl: 'https://github.com/Kars1996/kensa/releases/latest'
+  repo: 'Kars1996/kensa',
+  repoUrl: 'https://github.com/Kars1996/kensa'
 } as const;
