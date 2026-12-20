@@ -22,7 +22,13 @@
 
 ## src/constants/downloads.ts
 
-- `downloadFiles`, `releaseDate`, `legalUpdated`, `legalOwner`, `contactUrl`, `roadmap`, `releaseHighlights`, `knownIssues` — These are the data for the download, changelog and legal pages. Use these instead of repeating the copy.
+- `downloadFormats`, `legalUpdated`, `legalOwner`, `contactUrl`, `roadmap` — These are the data for the download, changelog and legal pages. Use these instead of repeating the copy.
+
+## src/lib/releases.ts
+
+- `getReleases()`, `getLatestRelease()` — These get the Kensa releases from GitHub, newest first. Use these for every version, date, file and release note on the site.
+- `downloadUrl(release, suffix)` — This function gets the link to one installer of a release. Use this for download buttons.
+- `isPreview(version)` — This function tells if a version is below 1.0. Use this to show the preview label.
 
 ## src/app/(website)/_components
 
