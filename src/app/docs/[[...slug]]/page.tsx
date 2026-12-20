@@ -5,7 +5,6 @@ import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/page
 import { DocsCallout } from '@/components/global/docs-callout';
 import { DocsLevels } from '@/components/global/docs-levels';
 import { DocsTocLinks } from '@/components/global/docs-toc-links';
-import { website } from '@/constants';
 import { constructMetadata } from '@/lib/custom/meta';
 import { source } from '@/lib/source';
 
@@ -30,7 +29,6 @@ export default async function Page({ params }: Props) {
       <DocsBody>
         <MDX components={{ ...defaultMdxComponents, Callout: DocsCallout, Levels: DocsLevels }} />
       </DocsBody>
-      <p className='text-subtle mt-6 font-mono text-[12.5px]'>Updated for {website.version}</p>
     </DocsPage>
   );
 }

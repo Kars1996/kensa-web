@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-import { legalUpdated, website } from '@/constants';
+import { legalUpdated } from '@/constants';
 import { cn } from '@/lib/utils';
 
 import { PageContainer } from './page-container';
@@ -29,7 +29,7 @@ export function LegalLayout({ title, current, sections, children }: Props) {
           <p className='text-subtle flex flex-wrap items-center gap-2 text-[14.5px]'>
             Last updated <span className='font-mono text-[#D9D7D1]'>{legalUpdated}</span>
             <span className='text-[#5E5D58]'>·</span>
-            Applies to Kensa {website.version} and this website
+            Applies to Kensa and this website
           </p>
         </div>
       </PageContainer>
