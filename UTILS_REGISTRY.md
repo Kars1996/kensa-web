@@ -41,3 +41,8 @@
 ## src/hooks/use-detected-os.ts
 
 - `useDetectedOs()` — This hook returns `mac`, `windows` or `other` from the browser. Use this to pick the main download button.
+
+## src/lib/roadmap.ts
+
+- `getRoadmap()` — This function reads the bullets under "## Next" in ROADMAP.md of the Kensa repository, cached for a day. Use this for the planned work on the changelog page.
+- `parseRoadmap(markdown)` — This function lists the bullets under "## Next" in a Markdown text. Use this to read a roadmap file.
