@@ -4,8 +4,9 @@ import { SiGithub } from 'react-icons/si';
 
 import { constructMetadata } from '@/lib/custom/meta';
 import { getReleases } from '@/lib/releases';
+import { getRoadmap } from '@/lib/roadmap';
 
-import { roadmap, website } from '@/constants';
+import { website } from '@/constants';
 
 import { ActionLink } from '../_components/action-link';
 import { DiffRow } from '../_components/diff-row';
@@ -20,7 +21,7 @@ export const metadata = constructMetadata({
 });
 
 export default async function ChangelogPage() {
-  const releases = await getReleases();
+  const [releases, roadmap] = await Promise.all([getReleases(), getRoadmap()]);
   const [latest] = releases;
 
   return (
