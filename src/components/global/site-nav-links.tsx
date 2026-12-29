@@ -17,7 +17,7 @@ export function SiteNavLinks({ links }: Props) {
   const pathname = usePathname();
 
   return (
-    <nav aria-label='Main' className='flex gap-6 text-sm max-[900px]:hidden'>
+    <nav aria-label='Main' className='flex gap-1 text-[15px] max-[899px]:hidden'>
       {links.map((link) => {
         const active = isActive(pathname, link.href);
         return (
@@ -26,17 +26,11 @@ export function SiteNavLinks({ links }: Props) {
             href={link.href}
             aria-current={active ? 'page' : undefined}
             className={cn(
-              'relative py-2',
-              active ? 'text-foreground font-medium' : 'text-muted-foreground hover:text-foreground transition-colors'
+              'hover:text-foreground rounded-[9px] px-3 py-2 transition-colors duration-200 hover:bg-white/6',
+              active ? 'text-foreground' : 'text-muted-foreground'
             )}
           >
             {link.label}
-            {active ? (
-              <span
-                aria-hidden='true'
-                className='absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-[linear-gradient(90deg,#B16CEA,#FF5E69_60%,#FFA84B)]'
-              />
-            ) : null}
           </Link>
         );
       })}
