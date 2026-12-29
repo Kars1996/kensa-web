@@ -1,19 +1,22 @@
 'use client';
 
-import Link from 'next/link';
+import { KensaButton } from '@/components/global/kensa-button';
 
 export default function Error({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
   return (
-    <div className='flex min-h-screen flex-col items-center justify-center gap-4 text-center'>
-      <p className='text-subtle font-mono text-sm'>Error</p>
+    <div className='flex min-h-screen flex-col items-center justify-center gap-6 text-center'>
       <h1 className='text-3xl font-semibold tracking-tight'>Something went wrong</h1>
-      <div className='flex gap-3 text-sm font-medium'>
-        <button type='button' onClick={reset} className='rounded-xl bg-white px-5 py-3 text-[#141413]'>
+      <div className='flex gap-3'>
+        <button
+          type='button'
+          onClick={reset}
+          className='metal min-h-11 rounded-[12px] px-4 text-[15px] font-semibold transition-[filter] duration-200 hover:brightness-108'
+        >
           Try again
         </button>
-        <Link href='/' className='bg-card rounded-xl px-5 py-3 ring-1 ring-white/12'>
+        <KensaButton href='/' variant='solid' size='md'>
           Back to Kensa
-        </Link>
+        </KensaButton>
       </div>
     </div>
   );

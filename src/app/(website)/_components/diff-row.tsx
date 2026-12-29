@@ -17,7 +17,7 @@ export function DiffRow({ tone, children }: Props) {
   return (
     <li className={cn('grid grid-cols-[28px_minmax(0,1fr)] items-baseline rounded-lg py-2 pr-3 pl-1.5', styles.row)}>
       <span className={cn('text-center font-mono text-sm', styles.mark)}>{styles.glyph}</span>
-      <span className='text-[15px] leading-[1.55] text-[#D9D7D1]'>{children}</span>
+      <span className='text-[15px] leading-[1.55] text-code'>{children}</span>
     </li>
   );
 }

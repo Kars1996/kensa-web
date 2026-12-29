@@ -32,8 +32,10 @@ export function TimelineEntry({ label, sublabel, badge, badgeClassName, current 
         <span
           aria-hidden='true'
           className={cn(
-            'absolute top-2 -left-[7px] size-3.5 rounded-full shadow-[0_0_0_4px_#0A0A0A]',
-            current ? 'bg-foreground' : 'bg-background shadow-[0_0_0_4px_#0A0A0A,inset_0_0_0_2px_#5E5D58]'
+            'absolute top-2 -left-[7px] size-3.5 rounded-full',
+            current
+              ? 'bg-linear-to-b from-white to-[#b9bcc3] shadow-[0_0_0_4px_var(--background),0_4px_6px_#000a]'
+              : 'bg-well shadow-[0_0_0_4px_var(--background),inset_0_1px_3px_#000,0_1px_0_1px_#ffffff24]'
           )}
         />
         {children}
