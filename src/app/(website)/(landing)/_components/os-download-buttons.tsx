@@ -19,10 +19,10 @@ export function OsDownloadButtons({ version, macUrl, windowsUrl }: Props) {
       key='mac'
       variant={os === 'windows' ? 'solid' : 'primary'}
       href={macUrl}
-      icon={<FaApple />}
-      subline={`Universal · .dmg · ${version}`}
+      icon={<FaApple aria-hidden='true' />}
+      subline={`Universal, .dmg, ${version}`}
     >
-      {os === 'windows' ? 'macOS' : 'Download for macOS'}
+      Download for macOS
     </KensaButton>
   );
   const windows = (
@@ -30,16 +30,12 @@ export function OsDownloadButtons({ version, macUrl, windowsUrl }: Props) {
       key='windows'
       variant={os === 'windows' ? 'primary' : 'solid'}
       href={windowsUrl}
-      icon={<FaWindows />}
-      subline={`x64 installer · .exe · ${version}`}
+      icon={<FaWindows aria-hidden='true' />}
+      subline={`x64 installer, .exe, ${version}`}
     >
-      {os === 'windows' ? 'Download for Windows' : 'Windows'}
+      Download for Windows
     </KensaButton>
   );
 
-  return (
-    <div className='flex flex-wrap gap-3 @max-[640px]:flex-col @max-[640px]:items-stretch @max-[640px]:*:justify-center'>
-      {os === 'windows' ? [windows, mac] : [mac, windows]}
-    </div>
-  );
+  return <div className='flex flex-wrap gap-3.5'>{os === 'windows' ? [windows, mac] : [mac, windows]}</div>;
 }

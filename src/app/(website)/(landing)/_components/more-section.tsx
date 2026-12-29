@@ -1,4 +1,3 @@
-import { Eyebrow, SectionShell } from './mock-ui';
 import {
   MenuBarMock,
   NativeWindowsMock,
@@ -7,6 +6,7 @@ import {
   SplitUnifiedMock,
   ThreadMock
 } from './mock-more';
+import { MockCard, MockGrid, SectionShell } from './mock-ui';
 
 const CARDS = [
   {
@@ -44,30 +44,18 @@ const CARDS = [
 export function MoreSection() {
   return (
     <SectionShell id='more'>
-      <div className='mb-12 flex flex-col gap-5'>
-        <Eyebrow>And the rest</Eyebrow>
-        <h2 className='text-[clamp(32px,4.6cqw,56px)] leading-[1.05] font-semibold tracking-[-0.035em]'>
-          Everything a review needs.
-          <br />
-          <span className='text-subtle'>Nothing it doesn&apos;t.</span>
-        </h2>
-      </div>
-      <div className='grid grid-cols-[repeat(auto-fit,minmax(min(100%,340px),1fr))] gap-4'>
+      <h2 className='display-size font-semibold text-balance'>
+        <span className='metal-text'>Everything a review needs.</span>
+        <br />
+        <span className='engraved'>Nothing it doesn&apos;t.</span>
+      </h2>
+      <MockGrid>
         {CARDS.map((card) => (
-          <div
-            key={card.title}
-            className='bg-well flex min-w-0 flex-col gap-[18px] rounded-[20px] p-6 shadow-[0_0_0_1px_rgb(255_255_255/0.07)]'
-          >
-            <div className='flex min-h-[150px] flex-1 items-center justify-center'>
-              <card.mock />
-            </div>
-            <div className='flex flex-col gap-[5px]'>
-              <h3 className='text-base font-semibold'>{card.title}</h3>
-              <p className='text-muted-foreground text-sm leading-normal'>{card.body}</p>
-            </div>
-          </div>
+          <MockCard key={card.title} title={card.title} body={card.body}>
+            <card.mock />
+          </MockCard>
         ))}
-      </div>
+      </MockGrid>
     </SectionShell>
   );
 }
