@@ -18,7 +18,7 @@ export function DocsMobileBar({ menu }: Props) {
   return (
     <header
       id='nd-subnav'
-      className='sticky top-(--fd-docs-row-1) z-30 [grid-area:header] flex h-(--fd-header-height) items-center gap-2 bg-[#0a0a0a]/85 px-5 shadow-[inset_0_-1px_0_rgb(255_255_255/0.06)] backdrop-blur-xl md:hidden'
+      className='sticky top-(--fd-docs-row-1) z-30 [grid-area:header] flex h-(--fd-header-height) items-center bg-background/85 gap-1 px-5 shadow-[inset_0_-1px_0_rgb(255_255_255/0.06)] backdrop-blur-xl md:hidden'
     >
       <Link href='/' aria-label='Kensa home' className='mr-auto'>
         <KensaLogo />

@@ -1,6 +1,6 @@
 import Link from 'next/link';
-import { FaDownload } from 'react-icons/fa';
 
+import { KensaButton } from '@/components/global/kensa-button';
 import { KensaLogo } from '@/components/global/kensa-logo';
 import { MobileMenu } from '@/components/global/mobile-menu';
 import { SiteNavLinks } from '@/components/global/site-nav-links';
@@ -27,44 +27,45 @@ const BLUR_LAYERS = [
 
 function ProgressiveBlur() {
   return (
-    <div aria-hidden='true' className='pointer-events-none absolute inset-x-0 top-0 -z-10 h-24'>
+    <div aria-hidden='true' className='pointer-events-none absolute inset-x-0 top-0 -z-10 h-26'>
       {BLUR_LAYERS.map((layer) => (
         <div
           key={layer.blur}
-          className='absolute inset-0'
+          className='fade-in-on-scroll absolute inset-0'
           style={{ backdropFilter: `blur(${layer.blur}px)`, WebkitMaskImage: layer.mask, maskImage: layer.mask }}
         />
       ))}
-      <div className='from-background/90 via-background/50 absolute inset-0 bg-linear-to-b to-transparent' />
+      <div className='fade-in-on-scroll from-background/90 via-background/50 absolute inset-0 bg-linear-to-b to-transparent' />
     </div>
   );
 }
 
 type Props = {
   search?: React.ReactNode;
+  /** This leaves room for the line numbers of the landing page. */
+  hasGutter?: boolean;
   className?: string;
 };
 
-export function SiteHeader({ search, className }: Props) {
+export function SiteHeader({ search, hasGutter = false, className }: Props) {
   return (
-    <header className={cn('sticky top-0 z-40 h-16', className)}>
+    <header className={cn('sticky top-0 z-40 h-18', className)}>
       <ProgressiveBlur />
-      <div className='mx-auto flex h-full max-w-[1320px] items-center gap-7 px-[clamp(20px,4cqw,48px)] min-[1000px]:px-12'>
+      <div
+        className={cn(
+          'flex h-full items-center gap-7 px-6',
+          hasGutter ? 'min-[900px]:pr-10 min-[900px]:pl-24' : 'mx-auto max-w-[1320px] min-[1000px]:px-12'
+        )}
+      >
         <Link href='/' aria-label='Kensa home'>
           <KensaLogo />
         </Link>
         <SiteNavLinks links={LINKS} />
         <div className='ml-auto flex items-center gap-3'>
           {search}
-          <Link
-            href='/download'
-            className='flex h-9 items-center gap-3 rounded-[10px] border border-transparent [background:linear-gradient(180deg,#1C1B1E,#121113)_padding-box,linear-gradient(90deg,#B16CEA,#FF5E69_60%,#FFA84B)_border-box] px-3.5 text-[13.5px] font-semibold text-white shadow-[0_0_20px_-4px_rgb(255_94_105/0.28)] max-[640px]:hidden'
-          >
-            <span className='flex size-[22px] items-center justify-center rounded-[7px] bg-[linear-gradient(90deg,#B16CEA,#FF5E69_60%,#FFA84B)]'>
-              <FaDownload className='size-2.5' aria-hidden='true' />
-            </span>
+          <KensaButton href='/download' variant='primary' size='sm'>
             Download
-          </Link>
+          </KensaButton>
           <MobileMenu links={LINKS} secondaryLinks={MENU_SECONDARY_LINKS} />
         </div>
       </div>

@@ -36,7 +36,7 @@ export function DocsLevels() {
               {level.label}
             </span>
           </div>
-          <span className='text-[15px] leading-[1.6] text-[#A8A6A0]'>{level.text}</span>
+          <span className='text-muted-foreground text-[15px] leading-[1.6]'>{level.text}</span>
         </div>
       ))}
     </div>

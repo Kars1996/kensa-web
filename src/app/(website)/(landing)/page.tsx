@@ -13,20 +13,22 @@ import { PrivacySection } from './_components/privacy-section';
 
 export default function LandingPage() {
   return (
-    <div className='relative'>
-      <SiteHeader />
+    <div className='@container relative text-[17px] leading-[1.6]'>
+      <SiteHeader hasGutter className='-mb-18' />
       <LineGutter />
-      <div className='min-[900px]:pl-14'>
+      <main>
         <Hero />
-        <NoiseSection />
-        <FlagsSection />
-        <GitlabSection />
-        <LocalSection />
-        <PrivacySection />
-        <MoreSection />
-        <DownloadSection />
-        <SiteFooter />
-      </div>
+        <div className='min-[900px]:pl-14'>
+          <NoiseSection />
+          <FlagsSection />
+          <GitlabSection />
+          <LocalSection />
+          <PrivacySection />
+          <MoreSection />
+          <DownloadSection />
+        </div>
+      </main>
+      <SiteFooter hasGutter />
     </div>
   );
 }

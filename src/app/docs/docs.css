@@ -2,8 +2,8 @@
 
 #nd-docs-layout {
   --fd-layout-width: 1320px;
-  --fd-banner-height: 64px;
-  background: #0a0a0a;
+  --fd-banner-height: 72px;
+  background: var(--background);
 }
 
 @media (min-width: 768px) {
@@ -36,55 +36,46 @@
   padding-inline-start: 10px !important;
   border-radius: 8px;
   font-size: 14px;
-  color: #a8a6a0;
+  color: var(--muted);
 }
 
 #nd-sidebar a[data-active] svg,
 #nd-sidebar-mobile a[data-active] svg {
   width: 14px;
   height: 14px;
-  color: #6f6d68;
+  color: var(--subtle);
 }
 
 #nd-sidebar a[data-active]:hover,
 #nd-sidebar-mobile a[data-active]:hover {
   background: rgb(255 255 255 / 0.04);
-  color: #f2f1ee;
+  color: var(--foreground);
 }
 
 #nd-sidebar a[data-active='true'],
 #nd-sidebar-mobile a[data-active='true'] {
   background: rgb(255 255 255 / 0.06);
-  color: #f2f1ee;
+  color: var(--foreground);
   font-weight: 500;
 }
 
 #nd-sidebar a[data-active='true'] svg,
 #nd-sidebar-mobile a[data-active='true'] svg {
-  color: #d6a6f5;
+  color: var(--foreground);
 }
 
 #nd-sidebar a[data-active='true']::before,
 #nd-sidebar-mobile a[data-active='true']::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 8px;
-  bottom: 8px;
-  width: 2px;
-  border-radius: 1px;
-  background: linear-gradient(90deg, #b16cea, #ff5e69 60%, #ffa84b);
+  display: none;
 }
 
 #nd-sidebar p,
 #nd-sidebar-mobile p {
   margin-top: 26px;
   padding: 0 10px 8px !important;
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
-  font-size: 11.5px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: #85837d;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--subtle);
 }
 
 #nd-sidebar p:first-child,
@@ -96,7 +87,7 @@
 #nd-sidebar-mobile {
   width: min(86vw, 340px);
   border: 0;
-  background: #0b0b0a;
+  background: var(--background);
   box-shadow: -1px 0 0 rgb(255 255 255 / 0.08), -24px 0 48px -12px rgb(0 0 0 / 0.6);
   font-size: 14px;
   padding-bottom: env(safe-area-inset-bottom);
@@ -117,11 +108,9 @@
   content: 'Documentation';
   order: -1;
   margin-right: auto;
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
-  font-size: 11.5px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: #85837d;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--subtle);
 }
 
 #nd-sidebar-mobile > :first-child > div > div:first-child {
@@ -134,7 +123,7 @@
   border-radius: 12px;
   background: rgb(255 255 255 / 0.06);
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
-  color: #f2f1ee;
+  color: var(--foreground);
 }
 
 #nd-sidebar-mobile [data-radix-scroll-area-viewport] {
@@ -149,7 +138,7 @@
 
 #nd-page > div:first-child {
   font-size: 13.5px;
-  color: #85837d;
+  color: var(--subtle);
 }
 
 #nd-page h1 {
@@ -158,14 +147,14 @@
   line-height: 1.08;
   font-weight: 600;
   letter-spacing: -0.035em;
-  color: #f2f1ee;
+  color: var(--foreground);
 }
 
 #nd-page > p:first-of-type {
   margin: 0 0 8px;
   font-size: 18px;
   line-height: 1.6;
-  color: #a8a6a0;
+  color: var(--muted);
 }
 
 #nd-page .prose h2 {
@@ -174,7 +163,7 @@
   line-height: 1.2;
   font-weight: 600;
   letter-spacing: -0.02em;
-  color: #f2f1ee;
+  color: var(--foreground);
 }
 
 #nd-page .prose h3 {
@@ -182,22 +171,22 @@
   font-size: 19px;
   font-weight: 600;
   letter-spacing: -0.015em;
-  color: #f2f1ee;
+  color: var(--foreground);
 }
 
 #nd-page .prose p,
 #nd-page .prose li {
   font-size: 16px;
   line-height: 1.7;
-  color: #c9c7c1;
+  color: var(--code);
 }
 
 #nd-page .prose li::marker {
-  color: #5f5e59;
+  color: var(--subtle);
 }
 
 #nd-page .prose a:not([data-card]) {
-  color: #6ea8f7;
+  color: var(--info);
   font-weight: 400;
   text-decoration: none;
 }
@@ -217,7 +206,7 @@
   border-radius: 6px;
   background: rgb(255 255 255 / 0.07);
   font-size: 0.9em;
-  color: #e4e2dc;
+  color: var(--code);
 }
 
 /* Code blocks */
@@ -225,8 +214,8 @@
   margin: 16px 0;
   border: 0;
   border-radius: 14px;
-  background: #0e0e0d;
-  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08);
+  background: var(--well);
+  box-shadow: inset 0 2px 5px #000c, inset 0 0 0 1px #0006, 0 1px 0 #ffffff1c;
   font-family: var(--font-geist-mono), ui-monospace, monospace;
 }
 
@@ -236,14 +225,14 @@
   border-bottom: 0;
   box-shadow: inset 0 -1px 0 rgb(255 255 255 / 0.06);
   font-size: 12px;
-  color: #85837d;
+  color: var(--subtle);
 }
 
 #nd-page figure.shiki pre,
 #nd-page figure.shiki code {
   font-size: 13px;
   line-height: 1.75;
-  color: #d9d7d1;
+  color: var(--code);
 }
 
 #nd-page figure.shiki code {
@@ -255,7 +244,7 @@
   height: 26px;
   border-radius: 7px;
   background: rgb(255 255 255 / 0.06);
-  color: #a8a6a0;
+  color: var(--muted);
 }
 
 /* Tables */
@@ -266,8 +255,8 @@
   border-spacing: 0;
   overflow: clip;
   border-radius: 14px;
-  background: #0e0e0d;
-  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08);
+  background: var(--well);
+  box-shadow: inset 0 2px 5px #000c, inset 0 0 0 1px #0006, 0 1px 0 #ffffff1c;
   font-size: 14px;
 }
 
@@ -279,13 +268,13 @@
   border: 0;
   border-bottom: 1px solid rgb(255 255 255 / 0.07);
   line-height: 1.55;
-  color: #a8a6a0;
+  color: var(--muted);
 }
 
 #nd-page .prose thead th {
-  background: #141413;
+  background: rgb(255 255 255 / 0.04);
   font-weight: 500;
-  color: #a8a6a0;
+  color: var(--muted);
 }
 
 #nd-page .prose tbody tr:last-child td,
@@ -297,7 +286,7 @@
   background: none;
   padding: 0;
   font-size: 13px;
-  color: #d6a6f5;
+  color: var(--foreground);
 }
 
 #nd-page .prose td code {
@@ -311,11 +300,9 @@
 }
 
 #nd-toc h3 {
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
-  font-size: 11.5px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: #85837d;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--subtle);
 }
 
 #nd-toc h3 svg {
@@ -331,18 +318,18 @@
 #nd-toc a {
   padding-inline-start: 12px !important;
   font-size: 13.5px;
-  color: #a8a6a0;
+  color: var(--muted);
   box-shadow: inset 2px 0 0 rgb(255 255 255 / 0.08);
 }
 
 #nd-toc a[data-active='true'] {
-  color: #f2f1ee;
-  box-shadow: inset 2px 0 0 #d6a6f5;
+  color: var(--foreground);
+  box-shadow: inset 2px 0 0 var(--foreground);
 }
 
 /* Fumadocs marks every visible heading active. Keep only the first marker. */
 #nd-toc a[data-active='true'] ~ a[data-active='true'] {
-  color: #a8a6a0;
+  color: var(--muted);
   box-shadow: inset 2px 0 0 rgb(255 255 255 / 0.08);
 }
 
@@ -362,13 +349,14 @@
   padding: 18px 20px;
   border: 0;
   border-radius: 14px;
-  background: #111110;
-  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08);
-  color: #f2f1ee;
+  background: linear-gradient(#303236, #26282b);
+  box-shadow: inset 0 1px 0 #ffffff2e, inset 0 -1px 0 #0007, 0 10px 24px #0007, 0 2px 4px #0006;
+  color: var(--foreground);
+  transition: filter 0.2s;
 }
 
 #nd-page > div.\@container > a:hover {
-  background: #161615;
+  filter: brightness(1.08);
 }
 
 #nd-page > div.\@container > a > div {
@@ -377,7 +365,7 @@
 
 #nd-page > div.\@container > a > p {
   font-size: 13px;
-  color: #85837d;
+  color: var(--subtle);
 }
 
 /* Mobile: the docs bar replaces the shared site header. */
@@ -447,7 +435,7 @@
 
 /* On this page bar and list below the xl breakpoint */
 [data-toc-popover] > header {
-  background: rgb(10 10 10 / 0.85);
+  background: rgb(25 26 28 / 0.9);
   box-shadow: inset 0 -1px 0 rgb(255 255 255 / 0.06);
   border: 0;
 }
@@ -455,7 +443,7 @@
 [data-toc-popover-trigger] {
   padding-inline: 20px !important;
   font-size: 13.5px;
-  color: #a8a6a0;
+  color: var(--muted);
 }
 
 [data-toc-popover-trigger] svg[role='progressbar'] {
@@ -465,9 +453,9 @@
 [data-toc-popover-content] a {
   padding-block: 8px;
   font-size: 14px;
-  color: #a8a6a0;
+  color: var(--muted);
 }
 
 [data-toc-popover-content] a[data-active='true'] {
-  color: #f2f1ee;
+  color: var(--foreground);
 }

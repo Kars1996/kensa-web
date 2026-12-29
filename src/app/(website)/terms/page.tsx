@@ -157,7 +157,7 @@ export default function TermsPage() {
     <LegalLayout title='Terms of use' current='terms' sections={SECTIONS}>
       <ul className='flex flex-col gap-2.5'>
         {SUMMARY.map(({ icon: Icon, text }) => (
-          <li key={text} className='flex gap-3 text-[15.5px] leading-[1.55] text-[#D9D7D1]'>
+          <li key={text} className='flex gap-3 text-[15.5px] leading-[1.55] text-code'>
             <Icon className='mt-1 size-4 flex-none' aria-hidden='true' />
             <span>{text}</span>
           </li>

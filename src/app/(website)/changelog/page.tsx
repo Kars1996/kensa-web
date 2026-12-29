@@ -2,13 +2,13 @@ import Link from 'next/link';
 import { FaDownload, FaRss } from 'react-icons/fa';
 import { SiGithub } from 'react-icons/si';
 
+import { KensaButton } from '@/components/global/kensa-button';
 import { constructMetadata } from '@/lib/custom/meta';
 import { getReleases } from '@/lib/releases';
 import { getRoadmap } from '@/lib/roadmap';
 
 import { website } from '@/constants';
 
-import { ActionLink } from '../_components/action-link';
 import { DiffRow } from '../_components/diff-row';
 import { PageContainer } from '../_components/page-container';
 import { PageShell } from '../_components/page-shell';
@@ -29,22 +29,26 @@ export default async function ChangelogPage() {
       <PageContainer>
         <div className='flex flex-wrap items-end gap-6 pt-[clamp(64px,8cqw,104px)] pb-[clamp(48px,6cqw,72px)]'>
           <div className='flex flex-[1_1_420px] flex-col gap-4'>
-            <span className='text-subtle font-mono text-[12.5px] tracking-[0.04em] uppercase'>Changelog</span>
-            <h1 className='text-[clamp(40px,5.4cqw,72px)] leading-[1.04] font-semibold tracking-[-0.04em]'>
-              What&apos;s new in Kensa
+            <h1 className='text-[clamp(40px,5.4cqw,72px)] leading-[1.04] font-semibold tracking-[-0.045em]'>
+              <span className='metal-text inline-block'>What&apos;s new in Kensa</span>
             </h1>
             <p className='text-muted-foreground max-w-[560px] text-lg leading-[1.6]'>
               Every release, newest first. Builds are previews until 1.0, so expect things to move.
             </p>
           </div>
           <div className='flex flex-wrap gap-2.5'>
-            <ActionLink href={`${website.repoUrl}/releases.atom`} variant='solid' size='md' icon={<FaRss className='size-3.5' />}>
+            <KensaButton
+              href={`${website.repoUrl}/releases.atom`}
+              variant='solid'
+              size='md'
+              icon={<FaRss aria-hidden='true' />}
+            >
               RSS feed
-            </ActionLink>
+            </KensaButton>
             {latest ? (
-              <ActionLink href='/download' variant='primary' size='md' icon={<FaDownload className='size-3.5' />}>
+              <KensaButton href='/download' variant='primary' size='md' icon={<FaDownload aria-hidden='true' />}>
                 Download {latest.version}
-              </ActionLink>
+              </KensaButton>
             ) : null}
           </div>
         </div>
@@ -71,7 +75,7 @@ export default async function ChangelogPage() {
               label={release.version}
               sublabel={release.publishedOn}
               badge={current ? 'Latest' : undefined}
-              badgeClassName='bg-[#D6A6F5]/14 text-[#D6A6F5]'
+              badgeClassName='bg-white/10 text-foreground'
               current={current}
             >
               <ReleaseNotes notes={release.notes} />

@@ -12,7 +12,7 @@ function StepList({ steps }: { steps: readonly Step[] }) {
     <ol className='flex flex-col gap-4.5'>
       {steps.map((step, index) => (
         <li key={step.title} className='flex gap-3.5'>
-          <span className='bg-card flex size-[26px] flex-none items-center justify-center rounded-full font-mono text-xs ring-1 ring-white/10'>
+          <span className='bg-well flex size-[26px] flex-none items-center justify-center rounded-full font-mono text-xs shadow-[inset_0_1px_3px_#000c,0_1px_0_#ffffff1c]'>
             {index + 1}
           </span>
           <div className='flex flex-col gap-1 pt-0.5'>
@@ -27,7 +27,7 @@ function StepList({ steps }: { steps: readonly Step[] }) {
 
 function StepsPanel({ title, adornment, children }: { title: string; adornment: React.ReactNode; children: React.ReactNode }) {
   return (
-    <div className='bg-well rounded-[18px] p-6.5 ring-1 ring-white/8'>
+    <div className='plate p-6.5'>
       <div className='mb-5.5 flex items-center gap-3'>
         {adornment}
         <h3 className='text-lg font-semibold'>{title}</h3>
@@ -44,11 +44,9 @@ export function UnsignedSteps() {
         <StepList steps={unsignedMacSteps} />
         <div className='mt-5.5 flex flex-col gap-2.5'>
           <span className='text-subtle text-[13.5px]'>Comfortable in Terminal? This does the same thing:</span>
-          <div className='overflow-hidden rounded-[14px] bg-[#0E0E0D] ring-1 ring-white/8'>
-            <pre className='overflow-x-auto px-4.5 py-4 font-mono text-[13px] leading-[1.75] text-[#D9D7D1]'>
-              xattr -dr com.apple.quarantine /Applications/Kensa.app
-            </pre>
-          </div>
+          <pre className='cut text-code overflow-x-auto px-4.5 py-4 font-mono text-[13px] leading-[1.75]'>
+            xattr -dr com.apple.quarantine /Applications/Kensa.app
+          </pre>
         </div>
       </StepsPanel>
       <StepsPanel
@@ -62,8 +60,8 @@ export function UnsignedSteps() {
         }
       >
         <StepList steps={unsignedWindowsSteps} />
-        <div className='bg-info/7 text-muted-foreground mt-5.5 flex gap-2.5 rounded-xl px-4 py-3.5 text-sm leading-normal ring-1 ring-info/18 ring-inset'>
-          <FaInfoCircle className='text-info mt-0.5 size-4 flex-none' aria-hidden='true' />
+        <div className='text-muted-foreground mt-5.5 flex gap-2.5 rounded-xl bg-white/5 px-4 py-3.5 text-sm leading-normal'>
+          <FaInfoCircle className='text-foreground mt-0.5 size-4 flex-none' aria-hidden='true' />
           <span>
             On a work machine, your IT team may block unsigned apps. The <InlineCode>.msi</InlineCode> is easier for
             them to approve and deploy.

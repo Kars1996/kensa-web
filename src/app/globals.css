@@ -25,92 +25,156 @@
   --color-accent-foreground: var(--foreground);
   --color-border: var(--border);
   --color-input: var(--border);
-  --color-ring: var(--info);
-  --color-inset: var(--inset);
+  --color-ring: var(--foreground);
   --color-well: var(--well);
+  --color-code: var(--code);
   --color-success: var(--positive);
   --color-destructive: var(--negative);
   --color-info: var(--info);
   --color-warning: var(--warning);
-  --color-violet: #b16cea;
-  --color-coral: #ff5e69;
-  --color-amber: #ffa84b;
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 14px;
   --radius-xl: 20px;
   --ease-kensa: cubic-bezier(0.22, 1, 0.36, 1);
-  --animate-strike: strike 0.7s cubic-bezier(0.6, 0, 0.2, 1) 0.5s both;
-  --animate-rise: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.9s both;
+  --animate-light-out: light-out 1.6s cubic-bezier(0.6, 0, 0.2, 1) 1s backwards;
   --animate-caret: caret 1.1s steps(1) infinite;
-  --animate-flow: flow 1.2s linear infinite;
 }
 
 :root {
-  --background: #0a0a0a;
-  --inset: #161615;
-  --well: #111110;
-  --card: #1c1c1a;
-  --secondary: #262624;
-  --foreground: #f2f1ee;
-  --muted: #a8a6a0;
-  --subtle: #85837d;
+  --background: #191a1c;
+  --well: #0e0f10;
+  --card: #26282b;
+  --secondary: #2b2d31;
+  --foreground: #f0f1f3;
+  --muted: #abaeb5;
+  --subtle: #9b9ea6;
+  --code: #d4d6da;
   --border: rgb(255 255 255 / 0.07);
   --positive: #5cc98a;
   --info: #6ea8f7;
   --warning: #f2b46b;
-  --negative: #f28b9b;
-  --brand: linear-gradient(135deg, #b16cea 0%, #ff5e69 62%, #ffa84b 100%);
+  --negative: #ff6a50;
+  --signal: #ff4a2c;
 }
 
 .dark {
-  --color-fd-background: #0a0a0a;
-  --color-fd-foreground: #f2f1ee;
-  --color-fd-muted: #161615;
-  --color-fd-muted-foreground: #a8a6a0;
-  --color-fd-popover: #1c1c1a;
-  --color-fd-popover-foreground: #f2f1ee;
-  --color-fd-card: #111110;
-  --color-fd-card-foreground: #f2f1ee;
+  --color-fd-background: var(--background);
+  --color-fd-foreground: var(--foreground);
+  --color-fd-muted: var(--well);
+  --color-fd-muted-foreground: var(--muted);
+  --color-fd-popover: var(--card);
+  --color-fd-popover-foreground: var(--foreground);
+  --color-fd-card: var(--card);
+  --color-fd-card-foreground: var(--foreground);
   --color-fd-border: rgb(255 255 255 / 0.09);
-  --color-fd-primary: #f2f1ee;
-  --color-fd-primary-foreground: #0a0a0a;
-  --color-fd-secondary: #1c1c1a;
-  --color-fd-secondary-foreground: #f2f1ee;
-  --color-fd-accent: #1c1c1a;
-  --color-fd-accent-foreground: #f2f1ee;
-  --color-fd-ring: #6ea8f7;
+  --color-fd-primary: var(--foreground);
+  --color-fd-primary-foreground: var(--background);
+  --color-fd-secondary: var(--secondary);
+  --color-fd-secondary-foreground: var(--foreground);
+  --color-fd-accent: var(--secondary);
+  --color-fd-accent-foreground: var(--foreground);
+  --color-fd-ring: var(--foreground);
 }
 
-@keyframes strike {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
+/* Milled surfaces: cut goes into the metal, plate stands on top of it. */
+@utility cut {
+  border-radius: 20px;
+  background-color: var(--well);
+  box-shadow:
+    inset 0 2px 5px #000c,
+    inset 0 0 0 1px #0006,
+    0 1px 0 #ffffff1c;
+}
+
+@utility plate {
+  border-radius: 16px;
+  background-image: linear-gradient(#303236, #26282b);
+  box-shadow:
+    inset 0 1px 0 #ffffff2e,
+    inset 0 -1px 0 #0007,
+    0 10px 24px #0007,
+    0 2px 4px #0006;
+}
+
+@utility metal {
+  background-image: linear-gradient(#fff, #d6d8dd 55%, #b4b7be);
+  color: #141517;
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 -2px 1px #0000002e,
+    0 10px 22px #0008,
+    0 2px 3px #0007;
+}
+
+@utility metal-dark {
+  background-image: linear-gradient(#3a3c41, #2b2d31);
+  color: var(--foreground);
+  box-shadow:
+    inset 0 1px 0 #ffffff33,
+    inset 0 -1px 0 #0008,
+    0 10px 22px #0007,
+    0 2px 3px #0006;
+}
+
+@utility metal-text {
+  margin-bottom: -0.12em;
+  padding-bottom: 0.12em;
+  background-image: linear-gradient(#fff 20%, #a9acb4);
+  background-clip: text;
+  color: transparent;
+}
+
+@utility engraved {
+  color: #060708;
+  text-shadow: 0 1.5px 0 var(--lip, #ffffff4a);
+}
+
+@utility red-groove {
+  background-image: linear-gradient(var(--groove-angle, 180deg), #a81608, var(--signal) 45%);
+}
+
+@utility display-size {
+  font-size: clamp(33px, 5.2cqw, 64px);
+  line-height: 1.06;
+  letter-spacing: -0.045em;
+}
+
+@utility text-link {
+  text-decoration: underline;
+  text-decoration-color: #ffffff40;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.2s;
+
+  &:hover {
+    text-decoration-color: currentcolor;
   }
 }
 
-@keyframes rise {
+/* The blur behind the header starts when the page scrolls, so the hero stays sharp. */
+@utility fade-in-on-scroll {
+  @supports (animation-timeline: scroll()) {
+    animation: fade-in-on-scroll linear both;
+    animation-timeline: scroll();
+    animation-range: 0 120px;
+  }
+}
+
+@keyframes fade-in-on-scroll {
   from {
     opacity: 0;
-    transform: translateY(12px);
   }
-  to {
-    opacity: 1;
-    transform: none;
+}
+
+@keyframes light-out {
+  from {
+    clip-path: inset(0);
   }
 }
 
 @keyframes caret {
   50% {
     opacity: 0;
-  }
-}
-
-@keyframes flow {
-  to {
-    background-position: -48px 0;
   }
 }
 
@@ -127,8 +191,12 @@
       'ss01',
       'cv11';
   }
+  :focus-visible {
+    outline: 2px solid var(--foreground);
+    outline-offset: 3px;
+  }
   ::selection {
-    background: rgb(110 168 247 / 0.3);
+    background: rgb(255 74 44 / 0.35);
   }
 }
 

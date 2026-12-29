@@ -17,15 +17,15 @@ export function FilesTable({ files }: { files: ReleaseFile[] }) {
 
   return (
     <>
-      <div className='overflow-x-auto'>
-        <table className='w-full min-w-[720px] border-separate border-spacing-0 overflow-clip rounded-[14px] bg-[#0E0E0D] text-sm ring-1 ring-white/8'>
+      <div className='cut overflow-x-auto'>
+        <table className='w-full min-w-[720px] border-separate border-spacing-0 text-sm'>
           <thead>
             <tr>
               {COLUMNS.map((column) => (
                 <th
                   key={column.label}
                   scope='col'
-                  className={`${column.width} text-muted-foreground border-b border-white/7 bg-[#141413] px-4.5 py-3.5 text-left font-medium`}
+                  className={`${column.width} text-muted-foreground border-b border-white/7 px-4.5 py-3.5 text-left font-medium`}
                 >
                   {column.label}
                 </th>

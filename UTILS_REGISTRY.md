@@ -12,13 +12,23 @@
 
 - `constructMetadata(props)` — This function builds page metadata. Use this for every page.
 
-## src/components/global/ascii-field.tsx
+## src/app/globals.css
 
-- `AsciiField` — This canvas draws the animated `+ - ·` field. Use this for ambient backgrounds.
+- `cut`, `plate` — These classes make a surface that goes into the metal or stands on top of it. Use these for panels and cards.
+- `metal`, `metal-dark` — These classes make the light and dark button surfaces. Use `KensaButton` for links.
+- `metal-text`, `engraved` — These classes make raised and cut text. Use these for large headings.
+
+## src/components/global/engraved-field.tsx
+
+- `EngravedField` — This canvas draws the moving field of cut `+` and `−` marks. Use this for ambient backgrounds.
+
+## src/components/global/kensa-button.tsx
+
+- `KensaButton` — This is the light or dark metal button link. Use this for all button links.
 
 ## src/components/global/diff-heading.tsx
 
-- `DiffHeading`, `Highlight` — These show a struck line and an added line. Use these for section headings on the landing page.
+- `DiffHeading` — This shows a removed line and an added line. Use this for section headings on the landing page.
 
 ## src/constants/downloads.ts
 
@@ -34,7 +44,6 @@
 
 - `PageShell` — This wraps a page with the site header and footer. Use this for every non-landing page.
 - `PageContainer` — This is the 1200px content column. Use this for page sections.
-- `ActionLink` — This is the primary or glass button link. Use this for download and changelog actions.
 - `DiffRow` — This is a `+`, `−`, `~` or `!` list row. Use this for changelog and policy lists.
 - `LegalLayout` — This shows a legal page with a sticky table of contents. Use this for privacy and terms.
 

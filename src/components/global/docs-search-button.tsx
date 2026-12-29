@@ -13,7 +13,7 @@ export function DocsSearchButton() {
     <button
       type='button'
       onClick={() => setOpenSearch(true)}
-      className='text-muted-foreground flex h-9 w-56 max-md:hidden items-center gap-2.5 rounded-[10px] bg-white/[0.04] px-3 text-sm ring-1 ring-white/[0.08] transition-colors hover:bg-white/[0.07]'
+      className='text-muted-foreground flex h-9 w-56 max-md:hidden items-center gap-2.5 bg-well hover:text-foreground rounded-[10px] px-3 text-sm shadow-[inset_0_1px_4px_#000c,0_1px_0_#ffffff1c] transition-colors'
     >
       <FaSearch className='size-3 shrink-0' aria-hidden='true' />
       <span className='flex-1 text-left'>Search docs</span>

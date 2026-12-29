@@ -11,7 +11,7 @@ import { Geist, GeistMono } from '../../public/fonts/fontExports';
 export const metadata = constructMetadata();
 
 export const viewport: Viewport = {
-  themeColor: '#0a0a0a',
+  themeColor: '#191a1c',
   colorScheme: 'dark'
 };
 

@@ -3,113 +3,123 @@ import { cn } from '@/lib/utils';
 
 type SectionShellProps = {
   id: string;
-  className?: string;
-  innerClassName?: string;
   children: React.ReactNode;
 };
 
-export function SectionShell({ id, className, innerClassName, children }: SectionShellProps) {
+export function SectionShell({ id, children }: SectionShellProps) {
   return (
-    <section id={id} className={cn('@container relative', className)}>
-      <div
-        className={cn(
-          'mx-auto max-w-[1200px] px-[clamp(20px,4cqw,48px)] py-[clamp(96px,12cqw,160px)]',
-          innerClassName
-        )}
-      >
-        {children}
-      </div>
+    <section id={id} className='mx-auto max-w-[1248px] scroll-mt-10 px-6 py-20 min-[900px]:py-24'>
+      {children}
     </section>
   );
 }
 
-export function Eyebrow({ children }: { children: React.ReactNode }) {
-  return <span className='text-subtle font-mono text-[12.5px] tracking-[.04em] uppercase'>{children}</span>;
-}
-
-export function HunkChip({ marker, label }: { marker: string; label: string }) {
-  return (
-    <div className='flex flex-wrap items-center gap-2.5 font-mono text-[13px]'>
-      <span className='bg-info/10 text-info rounded-md px-2 py-[3px]'>{marker}</span>
-      <span className='text-subtle'>{label}</span>
-    </div>
-  );
-}
-
 type DiffIntroProps = {
-  marker: string;
-  label: string;
   removed: string;
-  added: React.ReactNode;
+  added: string;
   children: React.ReactNode;
 };
 
-export function DiffIntro({ marker, label, removed, added, children }: DiffIntroProps) {
+export function DiffIntro({ removed, added, children }: DiffIntroProps) {
   return (
-    <div className='flex flex-col gap-[26px]'>
-      <HunkChip marker={marker} label={label} />
-      <DiffHeading
-        removed={removed}
-        added={added}
-        className='flex flex-col gap-1.5 text-[clamp(32px,4.6cqw,64px)] leading-[1.08]'
-      />
-      <p className='text-muted-foreground max-w-[620px] text-lg leading-[1.6]'>{children}</p>
+    <div className='max-w-[900px]'>
+      <DiffHeading removed={removed} added={added} />
+      <p className='text-muted-foreground mt-6 max-w-[620px] text-lg text-pretty'>{children}</p>
     </div>
   );
 }
 
-const LEVEL_STYLES = {
-  closely: 'bg-[color-mix(in_srgb,#FF8156_13%,transparent)] text-[#FF8156]',
-  'heads-up': 'bg-[color-mix(in_srgb,#F2B46B_13%,transparent)] text-warning'
-} as const;
+type TextGridProps = {
+  items: readonly { title: string; body: string }[];
+  className?: string;
+};
 
-export function LevelChip({ level }: { level: keyof typeof LEVEL_STYLES }) {
+export function TextGrid({ items, className }: TextGridProps) {
   return (
-    <span
-      className={cn(
-        'inline-flex h-6 items-center gap-1.5 rounded-[7px] px-[9px] text-[12.5px] font-medium whitespace-nowrap',
-        LEVEL_STYLES[level]
-      )}
-    >
-      <span className='size-1.5 rounded-full bg-current' />
-      {level === 'closely' ? 'Review closely' : 'Heads-up'}
-    </span>
-  );
-}
-
-export function TrafficLights() {
-  const ring = 'size-3 flex-none rounded-full shadow-[inset_0_0_0_.5px_rgb(0_0_0/0.25)]';
-  return (
-    <>
-      <span className={cn(ring, 'bg-[#FF5F57]')} />
-      <span className={cn(ring, 'bg-[#FEBC2E]')} />
-      <span className={cn(ring, 'bg-[#28C840]')} />
-    </>
-  );
-}
-
-export function MiniBars({ widths }: { widths: readonly number[] }) {
-  return (
-    <div className='flex flex-1 flex-col gap-[5px]'>
-      {widths.map((width, index) => (
-        <span key={index} className='h-2 rounded-[3px] bg-[#2A2A28]' style={{ width: `${width}%` }} />
+    <div className={cn('mt-12 grid gap-x-8 gap-y-7 min-[620px]:grid-cols-2 min-[900px]:grid-cols-3', className)}>
+      {items.map((item) => (
+        <div key={item.title}>
+          <h3 className='font-semibold'>{item.title}</h3>
+          <p className='text-muted-foreground text-base text-pretty'>{item.body}</p>
+        </div>
       ))}
     </div>
   );
 }
 
-export function KensaMark({ className, strokeWidth = 1.9 }: { className?: string; strokeWidth?: number }) {
+export function MockGrid({ children }: { children: React.ReactNode }) {
   return (
-    <svg
-      viewBox='0 0 16 16'
-      className={className}
-      fill='none'
-      stroke='#F2F1EE'
-      strokeWidth={strokeWidth}
-      strokeLinecap='round'
-      aria-hidden='true'
-    >
-      <path d='M3 6.25h5M5.5 3.75v5M8 12.25h5' />
-    </svg>
+    <div className='mt-16 grid gap-x-6 gap-y-9 min-[620px]:grid-cols-2 min-[900px]:grid-cols-3'>{children}</div>
+  );
+}
+
+type MockCardProps = {
+  title: string;
+  body: string;
+  children: React.ReactNode;
+};
+
+export function MockCard({ title, body, children }: MockCardProps) {
+  return (
+    <div className='grid min-w-0 content-start gap-5'>
+      <div className='cut flex h-43 flex-col justify-center gap-2 overflow-hidden p-5 text-[13px] leading-5'>{children}</div>
+      <div>
+        <h3 className='text-[19px] font-semibold tracking-[-0.015em]'>{title}</h3>
+        <p className='text-muted-foreground mt-1 text-base text-pretty'>{body}</p>
+      </div>
+    </div>
+  );
+}
+
+export function MockRow({ className, ...props }: React.ComponentProps<'div'>) {
+  return (
+    <div
+      className={cn(
+        'flex min-h-[34px] items-center gap-2.5 rounded-[9px] bg-[#1f2023] px-3 whitespace-nowrap shadow-[inset_0_1px_0_#ffffff12]',
+        className
+      )}
+      {...props}
+    />
+  );
+}
+
+export function PanelBar({ className, ...props }: React.ComponentProps<'div'>) {
+  return (
+    <div
+      className={cn('text-muted-foreground flex items-center gap-2.5 border-b border-black/50 px-5 py-3.5 text-sm', className)}
+      {...props}
+    />
+  );
+}
+
+type RuleRowProps = {
+  index: number;
+  level: 'closely' | 'heads-up';
+  name: string;
+  files: readonly string[];
+  reason: string;
+};
+
+export function RuleRow({ index, level, name, files, reason }: RuleRowProps) {
+  return (
+    <div className='flex gap-3.5 px-5 py-4 text-[15px] leading-[1.45] not-last:border-b not-last:border-black/40'>
+      <span
+        className={cn(
+          'grid size-6 flex-none place-items-center rounded-full font-mono text-xs font-medium',
+          level === 'closely' ? 'bg-[#ff5a3c] text-[#1a0502]' : 'bg-warning text-[#251602]'
+        )}
+      >
+        {index}
+      </span>
+      <div className='min-w-0'>
+        <span className='font-semibold'>{name}</span>
+        {files.map((file) => (
+          <span key={file} className='block font-mono text-[13px] wrap-anywhere text-[#d4d6da]'>
+            {file}
+          </span>
+        ))}
+        <span className='text-subtle text-sm'>{reason}</span>
+      </div>
+    </div>
   );
 }
